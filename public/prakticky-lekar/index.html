@@ -970,6 +970,31 @@ h1,h2,h3,h4{ margin:0; font-weight:600; color:var(--navy); }
 .footer-contact a:hover{ color:var(--blue); }
 .footer-bottom{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding-top:22px; font-size:12.5px; color:var(--ink-soft); }
 
+/* ===================== VÁNOČNÍ OZDOBA =====================
+   Tvary pocházejí z Figma souboru „Vánoční ozdoby — uvlecky.cz" a drží
+   modrobílou paletu polikliniky. Vrstva je čistě dekorační: nereaguje na
+   myš, pro čtečky je skrytá a komu vadí pohyb, tomu se vůbec nezobrazí. */
+.xmas{ position:fixed; inset:0; z-index:3; pointer-events:none; overflow:hidden; }
+.xmas i{
+  position:absolute; top:0; display:block;
+  background:center / contain no-repeat;
+  opacity:0;
+  animation-name:xmasFall; animation-timing-function:linear; animation-iteration-count:infinite;
+  will-change:transform;
+}
+.xmas i.a{ background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%3E%3Cg%20stroke%3D%22%2368A1D6%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M24%205V43%22%2F%3E%3Cpath%20d%3D%22M7.5%2014.5L40.5%2033.5%22%2F%3E%3Cpath%20d%3D%22M7.5%2033.5L40.5%2014.5%22%2F%3E%3Cpath%20d%3D%22M24%2013L18.5%208%22%2F%3E%3Cpath%20d%3D%22M24%2013L29.5%208%22%2F%3E%3Cpath%20d%3D%22M24%2035L18.5%2040%22%2F%3E%3Cpath%20d%3D%22M24%2035L29.5%2040%22%2F%3E%3Cpath%20d%3D%22M14.5%2019L14.8%2012%22%2F%3E%3Cpath%20d%3D%22M14.5%2019L8.2%2022%22%2F%3E%3Cpath%20d%3D%22M33.5%2029L33.2%2036%22%2F%3E%3Cpath%20d%3D%22M33.5%2029L39.8%2026%22%2F%3E%3Cpath%20d%3D%22M14.5%2029L8.2%2026%22%2F%3E%3Cpath%20d%3D%22M14.5%2029L14.8%2036%22%2F%3E%3Cpath%20d%3D%22M33.5%2019L39.8%2022%22%2F%3E%3Cpath%20d%3D%22M33.5%2019L33.2%2012%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"); }
+.xmas i.b{ background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2240%22%20height%3D%2240%22%20viewBox%3D%220%200%2040%2040%22%20fill%3D%22none%22%3E%3Cg%20stroke%3D%22%239CC2E6%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M20%204V36%22%2F%3E%3Cpath%20d%3D%22M6.1%2012L33.9%2028%22%2F%3E%3Cpath%20d%3D%22M6.1%2028L33.9%2012%22%2F%3E%3Cpath%20d%3D%22M20%2011.5L15.8%208.5%22%2F%3E%3Cpath%20d%3D%22M20%2011.5L24.2%208.5%22%2F%3E%3Cpath%20d%3D%22M20%2028.5L15.8%2031.5%22%2F%3E%3Cpath%20d%3D%22M20%2028.5L24.2%2031.5%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"); }
+@keyframes xmasFall{
+  0%   { transform:translate3d(0,-12vh,0) rotate(0deg); opacity:0; }
+  12%  { opacity:var(--o,.22); }
+  88%  { opacity:var(--o,.22); }
+  100% { transform:translate3d(var(--dx,16px),110vh,0) rotate(200deg); opacity:0; }
+}
+/* Na telefonu stačí půlka vloček — ať se nezahřívá baterie. */
+@media (max-width:600px){ .xmas i:nth-child(n+6){ display:none; } }
+@media (prefers-reduced-motion: reduce){ .xmas{ display:none; } }
+
+
 /* back to top */
 .to-top{ position:fixed; right:24px; bottom:24px; z-index:90; width:50px; height:50px; border-radius:16px; background:var(--navy); color:var(--white); display:flex; align-items:center; justify-content:center; border:none; opacity:0; pointer-events:none; transform:translateY(8px); transition:opacity .25s ease, transform .25s ease, background .18s ease; }
 .to-top.visible{ opacity:1; pointer-events:auto; transform:translateY(0); }
@@ -1817,6 +1842,7 @@ body.has-cart .to-top{ bottom:208px; }
 </div>
 </div>
 </footer></main>
+<div aria-hidden="true" class="xmas"><i class="a" style="left:5%;width:26px;height:26px;--o:.26;--dx:22px;animation-duration:21s;animation-delay:-3s"></i><i class="b" style="left:17%;width:18px;height:18px;--o:.20;--dx:-14px;animation-duration:26s;animation-delay:-11s"></i><i class="a" style="left:29%;width:22px;height:22px;--o:.18;--dx:10px;animation-duration:24s;animation-delay:-6s"></i><i class="b" style="left:41%;width:30px;height:30px;--o:.24;--dx:-20px;animation-duration:19s;animation-delay:-15s"></i><i class="a" style="left:54%;width:16px;height:16px;--o:.22;--dx:16px;animation-duration:28s;animation-delay:-1s"></i><i class="b" style="left:66%;width:24px;height:24px;--o:.19;--dx:-10px;animation-duration:22s;animation-delay:-9s"></i><i class="a" style="left:77%;width:20px;height:20px;--o:.25;--dx:18px;animation-duration:25s;animation-delay:-18s"></i><i class="b" style="left:88%;width:28px;height:28px;--o:.17;--dx:-16px;animation-duration:20s;animation-delay:-4s"></i><i class="a" style="left:95%;width:15px;height:15px;--o:.21;--dx:12px;animation-duration:30s;animation-delay:-13s"></i></div>
 <button aria-label="Zpět nahoru" class="to-top" id="toTop">
 <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"></path></svg>
 </button>
