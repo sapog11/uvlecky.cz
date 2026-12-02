@@ -27,7 +27,7 @@
 <meta content="https://uvlecky.cz/prakticky-lekar/" property="og:url"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Praktický lékař pro dospělé Ústí nad Labem – Poliklinika U Vlečky" name="twitter:title"/>
-<meta content="Praktický lékař, stomatolog, diagnostika, zdravotní prohlídky" name="twitter:description"/>
+<meta content="Praktický lékař, odběry krve, diagnostika, zdravotní prohlídky" name="twitter:description"/>
 <meta content="https://uvlecky.cz/og-image.jpg" name="twitter:image"/>
 <meta content="Budova polikliniky U Vlečky v Ústí nad Labem" name="twitter:image:alt"/>
 <link href="/favicon.svg" rel="icon" type="image/svg+xml"/>
@@ -57,7 +57,7 @@
     "https://uvlecky.cz/images/corridor.jpg",
     "https://uvlecky.cz/images/cabinet.jpg"
   ],
-  "description": "Praktický lékař pro dospělé — registrace nových pacientů z Ústí nad Labem, Děčína, Teplic, Litoměřic a celého Ústeckého kraje. Stomatolog, zdravotní prohlídky, odběry krve. Přijímáme ze všech pojišťoven. Практический врач — терапевт, регистрируем новых пациентов в Ústí nad Labem. Адрес: U Vlečky 3086/6.",
+  "description": "Praktický lékař pro dospělé — registrace nových pacientů z Ústí nad Labem, Děčína, Teplic, Litoměřic a celého Ústeckého kraje. Zdravotní prohlídky, odběry krve. Přijímáme ze všech pojišťoven. Практический врач — терапевт, регистрируем новых пациентов в Ústí nad Labem. Адрес: U Vlečky 3086/6.",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "U Vlečky 3086/6",
@@ -120,7 +120,6 @@
   ],
   "medicalSpecialty": [
     "General Practice",
-    "Dentistry",
     "Occupational Health",
     "Laboratory Medicine",
     "Gynecology"
@@ -134,7 +133,6 @@
     "English-speaking doctor",
     "Врач для иностранцев",
     "Лікар для іноземців",
-    "Stomatologie",
     "Zdravotní prohlídky",
     "Laboratorní vyšetření",
     "Odběry krve",
@@ -167,15 +165,6 @@
     },
     {
       "@type": "Person",
-      "name": "MUDr. Marcela Dubská",
-      "jobTitle": "Zubní lékařka / Стоматолог",
-      "worksFor": {
-        "@type": "Organization",
-        "name": "DIAGNOSTIKA s.r.o."
-      }
-    },
-    {
-      "@type": "Person",
       "name": "MUDr. Adam Siakel, MUDr. Luboš Gluck",
       "jobTitle": "Zdravotní prohlídky / Врач профессиональных осмотров",
       "worksFor": {
@@ -194,11 +183,6 @@
         "@type": "Offer",
         "name": "Praktický lékař / Практический врач",
         "description": "Komplexní péče o dospělé pacienty. Preventivní prohlídky, léčba a doporučení ke specialistům."
-      },
-      {
-        "@type": "Offer",
-        "name": "Stomatolog / Стоматолог",
-        "description": "Péče o zuby pro dospělé a děti. Prevence, léčba zubů a dentální hygiena."
       },
       {
         "@type": "Offer",
@@ -994,6 +978,13 @@ h1,h2,h3,h4{ margin:0; font-weight:600; color:var(--navy); }
 @media (max-width:600px){ .xmas i:nth-child(n+6){ display:none; } }
 @media (prefers-reduced-motion: reduce){ .xmas{ display:none; } }
 
+
+/* doktorka v důchodu + nabídka pronájmu ordinací */
+.doc-card-retired .doc-photo img{ filter:grayscale(.55); opacity:.85; }
+.doc-card-retired .doc-tags a{ color:var(--blue); text-decoration:underline; text-underline-offset:2px; }
+.doc-card-rent .doc-photo{ background:linear-gradient(160deg,#5B8FD0,#2E5C9A 60%,#1C2B4A); }
+.doc-card-rent .doc-icon{ width:86px; height:86px; color:rgba(255,255,255,.75); }
+.rent-badge{ position:absolute; left:16px; bottom:16px; padding:6px 12px; border-radius:999px; background:#fff; color:var(--navy); font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
 /* ===================== VÁNOČNÍ VÝZDOBA (1. 12. – 6. 1.) =====================
    Obrázky vygenerované ve Figma (soubor „U Vlečky — Vánoční výzdoba webu"):
    girlanda, dvě baňky, větvička do rohu, rozmazané pozadí se stromkem.
@@ -1052,6 +1043,58 @@ h1,h2,h3,h4{ margin:0; font-weight:600; color:var(--navy); }
 @media (prefers-reduced-motion: reduce){
   .xm-on .doc-card, .xm-on .sub-photo, .xm-lights i, .xm-on .xm-bauble{ animation:none; }
 }
+
+/* vánoční balicí papír jako jemné pozadí světlých sekcí */
+.xm-on .section:not(#lekar):not(#region){ position:relative; }
+.xm-on .section:not(#lekar):not(#region)::after{
+  content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
+  background:url("/images/xmas/xmas-paper.webp") 0 0 / 460px 460px repeat; opacity:.16;
+}
+.xm-on .section:not(#lekar):not(#region) > .container{ position:relative; z-index:1; }
+.xm-on .site-footer{ position:relative; }
+.xm-on .site-footer::after{ content:""; position:absolute; inset:0; pointer-events:none; background:url("/images/xmas/xmas-paper.webp") 0 0 / 460px 460px repeat; opacity:.14; }
+.xm-on .site-footer > *{ position:relative; z-index:1; }
+/* rezervace = vánoční dárek */
+.xm-on .fab-btn{
+  background:url("/images/xmas/xmas-gift.webp") center 2px / 80px auto no-repeat !important;
+  box-shadow:none !important; border-radius:0; width:96px; height:108px; justify-content:flex-end; gap:0;
+  animation:xmGift 3.6s ease-in-out infinite; filter:drop-shadow(0 12px 16px rgba(16,32,64,.35));
+}
+.xm-on .fab-btn svg{ display:none; }
+.xm-on .fab-btn span{ background:linear-gradient(135deg,#E8466B,#9E1239); color:#fff; padding:5px 10px; border-radius:999px; font-size:11px; white-space:nowrap; box-shadow:0 6px 14px -6px rgba(158,18,57,.8); }
+.xm-on .fab-btn:hover{ transform:translateY(-3px) rotate(-3deg); }
+.xm-on .fab.open .fab-btn{ animation:none; }
+@keyframes xmGift{ 0%,70%,100%{ transform:none; } 74%{ transform:rotate(-7deg) scale(1.04); } 78%{ transform:rotate(6deg) scale(1.04); } 82%{ transform:rotate(-4deg); } 86%{ transform:rotate(3deg); } 90%{ transform:none; } }
+@media (max-width:600px){ .xm-on .fab-btn{ width:82px; height:94px; background-size:68px auto !important; } }
+@media (prefers-reduced-motion: reduce){ .xm-on .fab-btn{ animation:none; } }
+
+/* objednání přímo přes fotku lékaře */
+.doc-book{ position:absolute; inset:0; z-index:3; display:flex; align-items:flex-end; justify-content:flex-start; padding:14px; text-decoration:none; }
+.doc-book-pill{ display:inline-flex; align-items:center; gap:9px; padding:9px 14px 9px 11px; border-radius:16px; background:rgba(255,255,255,.92); color:var(--navy); box-shadow:0 10px 24px -12px rgba(16,32,64,.6); transition:transform .2s ease, background .2s ease; }
+.doc-book-pill svg{ width:20px; height:20px; color:var(--blue); flex:none; }
+.doc-book-t{ display:flex; flex-direction:column; line-height:1.2; font-weight:700; font-size:13.5px; }
+.doc-book-t small{ font-weight:500; font-size:11.5px; color:var(--ink-soft); }
+.doc-book-t small:empty{ display:none; }
+.doc-book:hover .doc-book-pill, .doc-book:focus-visible .doc-book-pill{ transform:translateY(-2px); background:#fff; }
+.doc-book:focus-visible{ outline:3px solid var(--blue-2); outline-offset:-3px; }
+.doc-card .doc-actions{ margin:4px 0 12px; }
+.doc-card .doc-actions .btn svg{ width:16px; height:16px; }
+/* první obrazovka v sezóně: zasněžená poliklinika z Figma místo videa */
+.xm-on .hero-video{ display:none; }
+.xm-on .hero-building{ background-image:url("/images/xmas/xmas-hero.webp"); }
+@media (max-width:700px){ .xm-on .hero-building{ background-image:url("/images/xmas/xmas-hero-m.webp"); } }
+.xm-on .hero-pin::after{
+  content:""; position:absolute; inset:0; z-index:2; pointer-events:none;
+  background-image:
+    radial-gradient(3px 3px at 20px 30px, rgba(255,255,255,.9), transparent 60%),
+    radial-gradient(2px 2px at 90px 120px, rgba(255,255,255,.8), transparent 60%),
+    radial-gradient(4px 4px at 160px 60px, rgba(255,255,255,.75), transparent 60%),
+    radial-gradient(2.5px 2.5px at 230px 170px, rgba(255,255,255,.85), transparent 60%),
+    radial-gradient(3px 3px at 60px 210px, rgba(255,255,255,.7), transparent 60%);
+  background-size:260px 260px; animation:xmSnow 14s linear infinite;
+}
+@keyframes xmSnow{ from{ background-position:0 0, 0 0, 0 0, 0 0, 0 0; } to{ background-position:30px 260px, -20px 260px, 15px 260px, -30px 260px, 20px 260px; } }
+@media (prefers-reduced-motion: reduce){ .xm-on .hero-pin::after{ animation:none; } }
 @media print{ .xm-garland, .xm-corner, .xm-bauble, .xm-lights{ display:none !important; } }
 
 
@@ -1888,7 +1931,7 @@ body.has-cart .to-top{ bottom:208px; }
 <div class="container">
 <div class="footer-grid">
 <div class="footer-brand footer-brand--col">
-<div class="footer-brand-row"><img alt="Poliklinika U Vlečky - Praktický lékař Ústí nad Labem" class="logo-footer-img" src="/logo.svg"/><div><strong class="footer-name">Poliklinika U Vlečky</strong><span class="footer-tag" data-lang-cs="Ústí nad Labem · praktický lékař, odběry, zubní, prohlídky" data-lang-de="Ústí nad Labem · Hausärztin, Bluttests, Zahnarzt, Untersuchungen" data-lang-en="Ústí nad Labem · GP, blood tests, dentist, check-ups" data-lang-ru="Усти-над-Лабем · терапевт, анализы, стоматолог, медосмотры" data-lang-ua="Усті-над-Лабем · терапевт, аналізи, стоматолог, медогляди">Ústí nad Labem · praktický lékař, odběry, zubní, prohlídky</span></div></div>
+<div class="footer-brand-row"><img alt="Poliklinika U Vlečky - Praktický lékař Ústí nad Labem" class="logo-footer-img" src="/logo.svg"/><div><strong class="footer-name">Poliklinika U Vlečky</strong><span class="footer-tag" data-lang-cs="Ústí nad Labem · praktický lékař, odběry, prohlídky" data-lang-de="Ústí nad Labem · Hausärztin, Bluttests, Untersuchungen" data-lang-en="Ústí nad Labem · GP, blood tests, check-ups" data-lang-ru="Усти-над-Лабем · терапевт, анализы, медосмотры" data-lang-ua="Усті-над-Лабем · терапевт, аналізи, медогляди">Ústí nad Labem · praktický lékař, odběry, prohlídky</span></div></div>
 <ul class="footer-hours"><li><span data-lang-cs="Praktická lékařka" data-lang-de="Hausärztin" data-lang-en="GP" data-lang-ru="Терапевт" data-lang-ua="Терапевт">Praktická lékařka</span> <b><span data-lang-cs="Po–Pá 8–13" data-lang-de="Mo–Fr 8–13" data-lang-en="Mon–Fri 8–13" data-lang-ru="Пн–Пт 8–13" data-lang-ua="Пн–Пт 8–13">Po–Pá 8–13</span></b></li><li><span data-lang-cs="Odběry krve" data-lang-de="Blutabnahme" data-lang-en="Blood tests" data-lang-ru="Анализы крови" data-lang-ua="Аналізи крові">Odběry krve</span> <b><span data-lang-cs="Po–Pá 7:00–12:00" data-lang-de="Mo–Fr 7:00–12:00" data-lang-en="Mon–Fri 7:00–12:00" data-lang-ru="Пн–Пт 7:00–12:00" data-lang-ua="Пн–Пт 7:00–12:00">Po–Pá 7:00–12:00</span></b></li></ul>
 </div>
 </div>
@@ -2223,6 +2266,28 @@ body.has-cart .to-top{ bottom:208px; }
     document.querySelectorAll('[data-app-link]').forEach(function(a){ a.href = 'https://apps.apple.com/app/id1478295123'; });
   })();
 
+
+  // Nejbližší volný termín lékaře z ZORYX ([data-next-slot="<doctorId>"]).
+  // Když služba neodpoví nebo termín není, řádek zůstane prázdný.
+  (function(){
+    var els = document.querySelectorAll('[data-next-slot]');
+    if (!els.length || !window.fetch) return;
+    var L = document.documentElement.lang || 'cs';
+    var loc = ({ cs:'cs-CZ', de:'de-DE', en:'en-GB', ru:'ru-RU', uk:'uk-UA' })[L] || 'cs-CZ';
+    var pre = ({ cs:'Nejbližší termín: ', de:'Nächster Termin: ', en:'Next slot: ', ru:'Ближайшее время: ', uk:'Найближчий час: ' })[L] || 'Nejbližší termín: ';
+    fetch('https://zoryx.app/api/schedules?mode=availability&clinicId=poliklinika_u_vlecky')
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){
+        if (!d || !d.doctors) return;
+        els.forEach(function(el){
+          var s = d.doctors[el.getAttribute('data-next-slot')];
+          if (!s || !s.date) return;
+          var dt = new Date(s.date + 'T' + (s.time || '00:00') + ':00');
+          el.textContent = pre + dt.toLocaleDateString(loc, { weekday:'short', day:'numeric', month:'numeric' }) + ' ' + (s.time || '');
+        });
+      }).catch(function(){});
+  })();
+
   // ZORYX booking modal. Any [data-zoryx-book="<clinicId>"] opens it; a page
   // with a price calculator exposes window.uvBookingNotes() and the picked
   // tests travel into the booking's reason field.
@@ -2241,8 +2306,9 @@ body.has-cart .to-top{ bottom:208px; }
     var SERVICES = {
       odbery_usti: { paid: 'zC6Q3QsVR0Fm2ucIN2KN', zadanka: 'odber_se_zadankou' }
     };
-    function open(clinicId, notes, service){
+    function open(clinicId, notes, service, doctor){
       var url = 'https://zoryx.app/clinic/embed/' + clinicId + '?lang=' + lang +
+                (doctor ? '&doctor=' + encodeURIComponent(doctor) : '') +
                 (service ? '&service=' + encodeURIComponent(service) : '') +
                 (notes ? '&notes=' + encodeURIComponent(notes) : '');
       clinic = clinicId; alive = false;
@@ -2286,7 +2352,7 @@ body.has-cart .to-top{ bottom:208px; }
                   : (withPicks && typeof window.uvBookingNotes === 'function') ? window.uvBookingNotes() : '';
         var svc = btn.getAttribute('data-zx-service') ||
                   (SERVICES[clinicId] ? SERVICES[clinicId][noteId === 'zadanka' ? 'zadanka' : 'paid'] : '');
-        open(clinicId, notes, svc);
+        open(clinicId, notes, svc, btn.getAttribute('data-zx-doctor') || '');
         return;
       }
       if (e.target.closest && e.target.closest('[data-zx-close]')) close();
