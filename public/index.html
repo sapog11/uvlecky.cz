@@ -640,9 +640,14 @@ h1,h2,h3,h4{ margin:0; font-weight:600; color:var(--navy); }
 .hero-cue{ display:none; }
 
 @media (max-width:760px){
-  .hero-pin{ min-height:600px; }
-  .hero-inner{ padding-top:clamp(104px,15vh,132px); max-width:100%; }
-  .hero-plate{ padding:22px 20px 24px; }
+  /* Sirokouhla fotka se do ramu pres celou vysku telefonu nevejde, tak je
+     hero nizsi — pomer ramu pak fotce sedi a vyplni ho cely. */
+  .hero-pin{ height:68vh; min-height:520px; }
+  .hero-inner{ padding-top:clamp(96px,12.3vh,112px); max-width:100%; }
+  .hero-plate{ padding:16px 18px 18px; }
+  /* Sevrenejsi radkovani: v nemcine se odstavec lame do ctyr radku a bez
+     toho by karta zasahla na napis na prucelí. */
+  .hero-sub{ font-size:14px; line-height:1.42; margin-top:10px; }
 }
 
 /* ===================== PAGE (slides up over hero) ===================== */
@@ -1090,24 +1095,27 @@ h1,h2,h3,h4{ margin:0; font-weight:600; color:var(--navy); }
 /* první obrazovka v sezóně: zasněžená poliklinika z Figma místo videa */
 .xm-on .hero-video{ display:none; }
 .xm-on .hero-building{ background-image:url("/images/xmas/xmas-hero.webp"); }
-/* Hero je na telefonu pres celou vysku, takze „cely dum na sirku" by ho
-   scvrkl do prouzku. Misto toho sirsi zaber nez predtim: pri 155 % je
-   videt stredni dve tretiny prucelí — napis ZDRAVOTNI STREDISKO i se
-   stromkem a dvermi se vejde cely. Dum dosedne na spodni hranu, obloha
-   nad nim je barva z horniho okraje snimku (#cfe0f2), takze prechod
-   neni videt. */
 @media (max-width:700px){
-  .xm-on .hero-pin{ background-color:#cfe0f2; }
+  /* Nizsi hero ma pomer blizky fotce, takze je videt cele prucelí. Svisle
+     se fotka zvetsi na 118 % a ukotvi nahore — budova tim sjede pod uvodni
+     kartu, takze zustane cist napis ZDRAVOTNI STREDISKO. Vodorovne 52 %
+     drzi v zaberu napis, dvere i stromek. Stred zvetseni lezi na dverich:
+     tam pomalu smeruje nalet. */
   .xm-on .hero-building{
     background-image:url("/images/xmas/xmas-hero.webp");
-    background-repeat:no-repeat;
-    background-size:155% auto;
-    background-position:center bottom;
-    background-color:transparent;
-    /* Horni hrana fotky se prolne do barvy oblohy, at tam neni videt sev. */
-    -webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 80px, #000 100%);
-            mask-image:linear-gradient(to bottom, transparent 0, #000 80px, #000 100%);
+    background-size:auto 118%;
+    background-position:52% 0;
+    transform-origin:64% 84%;
+    animation:heroPlateIn .85s cubic-bezier(.2,.8,.2,1) .45s both,
+              heroZoomIn 26s ease-out 1.3s forwards;
   }
+}
+@keyframes heroZoomIn{
+  from{ transform:scale(1); }
+  to{ transform:scale(1.1); }
+}
+@media (prefers-reduced-motion: reduce){
+  .xm-on .hero-building{ animation:none; transform:none; }
 }
 .xm-on .hero-pin::after{
   content:""; position:absolute; inset:0; z-index:2; pointer-events:none;
@@ -2153,7 +2161,7 @@ body.has-cart .to-top{ bottom:208px; }
         var pe = 1 - Math.pow(1 - p, 3);          // ease-out: soft slowdown at the end
         if (mqMobile.matches){
           // mobile: light fade only, no 3D / scale / parallax
-          bld.style.transform = 'none';
+          // transform nechavame CSS animaci (nalet do vchodu), tady jen zesvetleni
           bld.style.opacity = String(1 - pe * 0.35);   // 1 -> ~0.65
         } else {
           // desktop: smooth shrink 1.15 -> 1.0 with a gentle upward parallax
