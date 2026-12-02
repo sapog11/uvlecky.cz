@@ -1106,7 +1106,25 @@ h1,h2,h3,h4{ margin:0; font-weight:600; color:var(--navy); }
 /* první obrazovka v sezóně: zasněžená poliklinika z Figma místo videa */
 .xm-on .hero-video{ display:none; }
 .xm-on .hero-building{ background-image:url("/images/xmas/xmas-hero.webp"); }
-@media (max-width:700px){ .xm-on .hero-building{ background-image:url("/images/xmas/xmas-hero-m.webp"); } }
+/* Hero je na telefonu pres celou vysku, takze „cely dum na sirku" by ho
+   scvrkl do prouzku. Misto toho sirsi zaber nez predtim: pri 155 % je
+   videt stredni dve tretiny prucelí — napis ZDRAVOTNI STREDISKO i se
+   stromkem a dvermi se vejde cely. Dum dosedne na spodni hranu, obloha
+   nad nim je barva z horniho okraje snimku (#cfe0f2), takze prechod
+   neni videt. */
+@media (max-width:700px){
+  .xm-on .hero-pin{ background-color:#cfe0f2; }
+  .xm-on .hero-building{
+    background-image:url("/images/xmas/xmas-hero.webp");
+    background-repeat:no-repeat;
+    background-size:155% auto;
+    background-position:center bottom;
+    background-color:transparent;
+    /* Horni hrana fotky se prolne do barvy oblohy, at tam neni videt sev. */
+    -webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 80px, #000 100%);
+            mask-image:linear-gradient(to bottom, transparent 0, #000 80px, #000 100%);
+  }
+}
 .xm-on .hero-pin::after{
   content:""; position:absolute; inset:0; z-index:2; pointer-events:none;
   background-image:
