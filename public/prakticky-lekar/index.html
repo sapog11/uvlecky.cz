@@ -1094,15 +1094,18 @@ h1,h2,h3,h4{ margin:0; font-weight:600; color:var(--navy); }
   background-position:center 35%;
 }
 @media (max-width:700px){
-  /* Vlastni snimek na vysku v pomeru 0.68, tedy presne ram hero na
-     telefonu: vejde se napis, rozsvicene dvere i stromek vedle vchodu.
-     Napis lezi v 56 % vysky, tedy pod uvodni kartou; stred zvetseni je na
-     dverich v 80 % a tam smeruje pomaly nalet. */
+  /* Vlastni snimek na vysku. Ram se mu prizpusobi pres aspect-ratio misto
+     vysky v vh — jinak `cover` spodek orizne a zmizi schody u vchodu
+     (68vh totiz na vetsine telefonu narazi na min-height a ram vyjde sirsi
+     nez fotka). Takhle je videt cela: napis ve 46 % vysky, tedy pod uvodni
+     kartou, rozsviceny vchod se schody v 67 % a stromek vedle nej.
+     Stred zvetseni lezi na dverich, tam smeruje pomaly nalet. */
+  .xm-on .hero-pin{ height:auto; min-height:0; aspect-ratio:1024/1716; }
   .xm-on .hero-building{
     background-image:url("/images/xmas/xmas-hero-m.webp");
     background-size:cover;
     background-position:center top;
-    transform-origin:66% 80%;
+    transform-origin:66% 67%;
     animation:heroPlateIn .85s cubic-bezier(.2,.8,.2,1) .45s both,
               heroZoomIn 26s ease-out 1.3s forwards;
   }
