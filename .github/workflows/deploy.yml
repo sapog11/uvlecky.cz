@@ -1,0 +1,45 @@
+# Kazdy push do main znovu sestavi jazykove verze a vylozi web.
+#
+# Sestaveni tu zamerne bezi znovu, i kdyz je slozka public/ v repozitari:
+# kdyby nekdo upravil src/ a zapomnel spustit build-langs.py, nasadila by se
+# jinak stara stranka a nikdo by si toho nevsiml.
+#
+# Tajemstvi FIREBASE_SERVICE_ACCOUNT_UVLECKY_F9D20 je JSON klic servisniho
+# uctu s pravem Firebase Hosting Admin. Zaklada ho `firebase init hosting:github`.
+name: Nasadit na Firebase Hosting
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:      # da se spustit i rucne z zalozky Actions
+
+concurrency:
+  group: nasazeni
+  cancel-in-progress: false
+
+jobs:
+  nasadit:
+    runs-on: ubuntu-latest
+    # Dokud tajemstvi s klicem neexistuje, uloha se preskoci misto toho, aby
+    # po kazdem pushi prisel e-mail o spadlem sestaveni.
+    if: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_UVLECKY_F9D20 != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Nainstalovat beautifulsoup4
+        run: pip install beautifulsoup4==4.12.3
+
+      - name: Sestavit jazykove verze
+        run: python build-langs.py
+
+      - name: Nasadit
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_UVLECKY_F9D20 }}
+          projectId: uvlecky-f9d20
+          channelId: live
