@@ -43,17 +43,15 @@ LANGS = {
 
 # titulek a popis hlavní stránky v překladech (česká verze je ve src/index.html)
 TITLES = {
-    "ru": "Терапевт для иностранцев в Усти-над-Лабем — все страховки, по-русски | U Vlečky",
+    "ru": "Терапевт для иностранцев, Усти-над-Лабем — по-русски | U Vlečky",
     "ua": "Терапевт Ústí nad Labem — україномовний сімейний лікар | U Vlečky",
     "en": "English-speaking doctor in Ústí nad Labem – PVZP and VZP accepted",
-    "de": "Blutuntersuchung ohne Überweisung & russischsprachige Ärztin — Ústí nad Labem, nah an Sachsen | U Vlečky",
+    # Pozor na délku: co je přes ~65 znaků, Google v výsledcích ořízne.
+    "de": "Blutuntersuchung ohne Überweisung — Ústí nad Labem | U Vlečky",
 }
 
 DESCRIPTIONS = {
-    "ru": ("Русскоговорящий врач-терапевт регистрирует новых пациентов из "
-           "Ústí nad Labem, Děčín, Litoměřice и всего Устецкого края. "
-           "Все государственные страховые (VZP, OZP, ČPZP, VoZP, ZP MV, RBP) и PVZP для иностранцев. Анализы крови без направления от 22 Kč. "
-           "U Vlečky 3086/6."),
+    "ru": ("Русскоговорящий терапевт в Усти-над-Лабем принимает новых пациентов из всего Устецкого края. Все страховые и PVZP для иностранцев. Анализы крови без направления от 22 Kč."),
     "ua": ("Україномовний сімейний лікар-терапевт реєструє нових пацієнтів з "
            "Ústí nad Labem, Děčín, Litoměřice та всього Устецького краю. "
            "Приймаємо VZP і PVZP для іноземців. Аналізи крові без направлення від 22 Kč. "
@@ -62,9 +60,108 @@ DESCRIPTIONS = {
            "patients. We take VZP and PVZP insurance for foreigners. Russian and "
            "Ukrainian spoken too. Blood tests without a referral from 22 CZK. "
            "U Vlečky 3086/6."),
-    "de": ("Russischsprachige Ärztin und Blutuntersuchungen ohne Überweisung in Ústí nad Labem — "
-           "nur ca. 25 Minuten hinter der Grenze zu Sachsen. Kein Termin beim Hausarzt in Deutschland? "
-           "Bei uns schnell, günstig, ohne Wartezeit: Tests ab 22 Kč, Termin online. U Vlečky 3086/6."),
+    "de": ("Russischsprachige Ärztin und Blutuntersuchungen ohne Überweisung in Ústí nad Labem — ca. 25 Minuten hinter der sächsischen Grenze. Tests ab 22 Kč, Termin online."),
+}
+
+# Klíčová slova hlavní stránky. Dřív tu byl jeden společný česko-ruský seznam,
+# který dostaly i ukrajinská, anglická a německá verze — ty tak neměly ani jedno
+# slovo ve svém jazyce. Každá verze má teď vlastní sadu: lékař a registrace,
+# odběry včetně názvů vyšetření (TSH, CRP, PSA, HbA1c…), žádanka, potvrzení
+# a okolní města. Názvy jednotlivých testů na /odbery/ doplňuje request_form_seo
+# rovnou z ceníku, tady jsou jen ty nejhledanější.
+KEYWORDS = {
+    "cs": (
+        "praktický lékař Ústí nad Labem, praktická lékařka Ústí nad Labem, "
+        "poliklinika U Vlečky, uvlecky.cz, registrace k praktickému lékaři Ústí, "
+        "volná místa praktický lékař Ústecký kraj, lékař přijímá nové pacienty Ústí, "
+        "odběry krve Ústí nad Labem, odběr krve bez žádanky, krevní testy samoplátce, "
+        "laboratorní vyšetření Ústí nad Labem, žádanka od lékaře, vyšetření se žádankou, "
+        "odběrová místnost U Vlečky, DIAGNOSTIKA s.r.o. Ústí nad Labem, "
+        "vitamín D vyšetření, TSH štítná žláza, protilátky anti-TPO, cholesterol a lipidy, "
+        "jaterní testy ALT AST GGT, kreatinin a urea, krevní obraz, glykémie HbA1c, "
+        "ferritin a železo, vitamín B12, kyselina listová, CRP zánět, PSA prostata, "
+        "onkomarkery CEA CA 125 CA 19-9, hormony testosteron estradiol, kortizol prolaktin, "
+        "hepatitida B a C, borelióza test, PCR vyšetření, alergie IgE, "
+        "preventivní prohlídka, pracovnělékařská prohlídka Ústí nad Labem, "
+        "posudek do autoškoly, potvrzení pro zaměstnavatele, zdravotní průkaz, "
+        "předoperační vyšetření, neschopenka, výpis ze zdravotní dokumentace, "
+        "očkování Ústí nad Labem, praktický lékař Děčín, praktický lékař Teplice, "
+        "praktický lékař Litoměřice, praktický lékař Most, praktický lékař Lovosice, "
+        "pronájem ordinace Ústí nad Labem, parkování u polikliniky"
+    ),
+    "ru": (
+        "терапевт Усти-над-Лабем, русскоговорящий врач Чехия, врач для иностранцев Чехия, "
+        "регистрация к терапевту Чехия, поликлиника U Vlečky, врач принимает новых пациентов, "
+        "анализы крови Усти-над-Лабем, анализы крови без направления, платные анализы Чехия, "
+        "žádanka направление от врача, направление на анализы Чехия, "
+        "лаборатория Усти-над-Лабем, DIAGNOSTIKA Усти-над-Лабем, "
+        "анализ на витамин D, анализ ТТГ щитовидная железа, антитела анти-ТПО, "
+        "холестерин ЛПНП ЛПВП, печёночные пробы АЛТ АСТ ГГТ, креатинин и мочевина, "
+        "общий анализ крови, глюкоза и гликированный гемоглобин HbA1c, ферритин и железо, "
+        "витамин B12, фолиевая кислота, СРБ воспаление, ПСА простата, "
+        "онкомаркеры РЭА CA 125 CA 19-9, гормоны тестостерон эстрадиол, кортизол пролактин, "
+        "гепатит B и C, боррелиоз после клеща, ПЦР анализ, аллергия IgE, "
+        "профилактический осмотр, медосмотр на работу Усти-над-Лабем, "
+        "справка в автошколу Чехия, справка для работодателя, санитарная книжка, "
+        "предоперационное обследование, больничный, выписка из медкарты, "
+        "прививки Чехия, страховки VZP OZP ČPZP PVZP, терапевт Дечин, терапевт Теплице, "
+        "терапевт Литомержице, терапевт Мост, аренда кабинета Усти-над-Лабем, "
+        "парковка у поликлиники"
+    ),
+    "ua": (
+        "терапевт Усті-над-Лабем, україномовний лікар Чехія, сімейний лікар для іноземців, "
+        "реєстрація до терапевта Чехія, поліклініка U Vlečky, лікар приймає нових пацієнтів, "
+        "аналізи крові Усті-над-Лабем, аналізи крові без направлення, платні аналізи Чехія, "
+        "žádanka направлення від лікаря, направлення на аналізи Чехія, "
+        "лабораторія Усті-над-Лабем, DIAGNOSTIKA Усті-над-Лабем, "
+        "аналіз на вітамін D, аналіз ТТГ щитоподібна залоза, антитіла анти-ТПО, "
+        "холестерин ЛПНЩ ЛПВЩ, печінкові проби АЛТ АСТ ГГТ, креатинін і сечовина, "
+        "загальний аналіз крові, глюкоза та глікований гемоглобін HbA1c, феритин і залізо, "
+        "вітамін B12, фолієва кислота, СРБ запалення, ПСА простата, "
+        "онкомаркери РЕА CA 125 CA 19-9, гормони тестостерон естрадіол, кортизол пролактин, "
+        "гепатит B і C, бореліоз після кліща, ПЛР аналіз, алергія IgE, "
+        "профілактичний огляд, медогляд на роботу Усті-над-Лабем, "
+        "довідка в автошколу Чехія, довідка для роботодавця, санітарна книжка, "
+        "передопераційне обстеження, лікарняний, виписка з медкартки, "
+        "щеплення Чехія, страховки VZP OZP ČPZP PVZP, терапевт Дечин, терапевт Тепліце, "
+        "терапевт Літомержице, терапевт Мост, оренда кабінету Усті-над-Лабем, "
+        "паркування біля поліклініки"
+    ),
+    "en": (
+        "English-speaking doctor Ústí nad Labem, GP for foreigners Czech Republic, "
+        "register with a GP in Czechia, Poliklinika U Vlečky, doctor accepting new patients, "
+        "blood tests Ústí nad Labem, blood tests without a referral, self-pay blood tests Czechia, "
+        "žádanka doctor referral, lab tests without insurance, "
+        "laboratory Ústí nad Labem, DIAGNOSTIKA Ústí nad Labem, "
+        "vitamin D test, TSH thyroid test, anti-TPO antibodies, cholesterol LDL HDL, "
+        "liver tests ALT AST GGT, creatinine and urea, full blood count, "
+        "glucose and HbA1c, ferritin and iron, vitamin B12, folate, CRP inflammation, "
+        "PSA prostate test, tumour markers CEA CA 125 CA 19-9, "
+        "hormones testosterone oestradiol, cortisol prolactin, hepatitis B and C, "
+        "Lyme disease test, PCR test, allergy IgE, preventive check-up, "
+        "occupational medical examination, driving licence medical certificate, "
+        "certificate for an employer, food handler certificate, pre-operative examination, "
+        "sick note, medical records extract, vaccination Czech Republic, "
+        "VZP OZP ČPZP PVZP insurance, doctor Děčín, doctor Teplice, doctor Litoměřice, "
+        "doctor Most, medical office to rent Ústí nad Labem, parking at the clinic"
+    ),
+    "de": (
+        "Hausarzt Ústí nad Labem, Arzt Aussig, russischsprachige Ärztin Tschechien, "
+        "Arzt für Ausländer Tschechien, Arzt nahe der sächsischen Grenze, Arzt nahe Dresden, "
+        "Poliklinika U Vlečky, Blutuntersuchung ohne Überweisung, Bluttest Selbstzahler Tschechien, "
+        "Laborwerte ohne Überweisung, žádanka Überweisungsschein, Labor Ústí nad Labem, "
+        "DIAGNOSTIKA Ústí nad Labem, Vitamin-D-Test, TSH Schilddrüse, anti-TPO Antikörper, "
+        "Cholesterin LDL HDL, Leberwerte ALT AST GGT, Kreatinin und Harnstoff, "
+        "großes Blutbild, Blutzucker und HbA1c, Ferritin und Eisen, Vitamin B12, Folsäure, "
+        "CRP Entzündungswert, PSA Prostata, Tumormarker CEA CA 125 CA 19-9, "
+        "Hormone Testosteron Östradiol, Cortisol Prolaktin, Hepatitis B und C, "
+        "Borreliose Test nach Zeckenbiss, PCR Test, Allergie IgE, Vorsorgeuntersuchung, "
+        "arbeitsmedizinische Untersuchung, Führerschein ärztliches Gutachten, "
+        "Bescheinigung für den Arbeitgeber, Gesundheitszeugnis, Voruntersuchung vor OP, "
+        "Krankschreibung, Auszug aus der Krankenakte, Impfung Tschechien, "
+        "Blutuntersuchung günstig Tschechien, Arzt ohne Wartezeit, Praxisräume zu vermieten "
+        "Ústí nad Labem, Parkplatz an der Poliklinik"
+    ),
 }
 
 OG_LOCALE = {"ru": "ru_RU", "ua": "uk_UA", "en": "en_GB", "de": "de_DE"}
@@ -417,9 +514,10 @@ if __name__ == "__main__":
 
     for lang in LANGS:
         n, faq = finish(BeautifulSoup(master_html, "html.parser"), lang, "/",
-                        TITLES[lang], DESCRIPTIONS[lang])
+                        TITLES[lang], DESCRIPTIONS[lang], KEYWORDS[lang])
         print("  /%s/  -> %d prvku prelozeno, FAQ %d otazek" % (LANGS[lang][0], n, faq))
-    n, faq = finish(BeautifulSoup(master_html, "html.parser"), None, "/", None, None)
+    n, faq = finish(BeautifulSoup(master_html, "html.parser"), None, "/", None, None,
+                    KEYWORDS["cs"])
     print("  /      -> cestina, vypusteno %d prvku pro cizince, FAQ %d otazek" % (n, faq))
 
     for path in page_paths()[1:]:
