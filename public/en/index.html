@@ -694,7 +694,17 @@ h1,h2,h3,h4{ margin:0; font-weight:600; color:var(--navy); }
 .benefit-card h3{ font-family:var(--body); font-size:16.5px; font-weight:700; color:var(--navy); margin-bottom:8px; }
 .benefit-card p{ font-size:14px; color:var(--ink-soft); }
 @media (max-width:900px){ .benefit-grid{ grid-template-columns:1fr 1fr; } }
-@media (max-width:520px){ .benefit-grid{ grid-template-columns:1fr; } }
+/* Na telefonu zustavaji dve dlazdice vedle sebe — jedna pod druhou delala
+   ze sekce dlouhy sloupec, ktery se musel dlouho rolovat. Odsazeni, ikona
+   i pisma jdou dolu, aby se do uzkeho sloupce text vesel. */
+@media (max-width:520px){
+  .benefit-grid{ grid-template-columns:1fr 1fr; gap:12px; }
+  .benefit-card{ padding:16px 14px 18px; }
+  .benefit-icon{ width:44px; height:44px; border-radius:14px; margin:2px 0 12px; }
+  .benefit-icon svg{ width:22px; height:22px; }
+  .benefit-card h3{ font-size:14px; line-height:1.25; margin-bottom:6px; }
+  .benefit-card p{ font-size:12.5px; line-height:1.35; }
+}
 
 /* ===================== REGISTRATION ===================== */
 .region-action{ display:grid; grid-template-columns:1fr 1fr; gap:30px; align-items:center; max-width:940px; margin:36px auto 0; }
