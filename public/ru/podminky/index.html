@@ -936,7 +936,10 @@ h1,h2,h3,h4{ margin:0; font-weight:600; color:var(--navy); }
 .doc-card-retired .doc-tags a{ color:var(--blue); text-decoration:underline; text-underline-offset:2px; }
 .doc-card-rent .doc-photo{ background:linear-gradient(160deg,#5B8FD0,#2E5C9A 60%,#1C2B4A); }
 .doc-card-rent .doc-icon{ width:86px; height:86px; color:rgba(255,255,255,.75); }
-.rent-badge{ position:absolute; left:16px; bottom:16px; padding:6px 12px; border-radius:999px; background:#fff; color:var(--navy); font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+/* Ordinace je bila a prosvetlena, stitek by na ni zmizel. */
+.doc-card-rent .doc-photo.has-img img{ object-position:50% 54%; }
+.doc-card-rent .doc-photo.has-img::after{ content:""; position:absolute; inset:auto 0 0 0; height:48%; z-index:1; pointer-events:none; background:linear-gradient(to top, rgba(16,32,64,.46), rgba(16,32,64,0)); }
+.rent-badge{ position:absolute; z-index:2; left:16px; bottom:16px; padding:6px 12px; border-radius:999px; background:#fff; color:var(--navy); font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
 /* ===================== VÁNOČNÍ VÝZDOBA (1. 12. – 6. 1.) =====================
    Obrázky vygenerované ve Figma (soubor „U Vlečky — Vánoční výzdoba webu"):
    girlanda, dvě baňky, větvička do rohu, rozmazané pozadí se stromkem.

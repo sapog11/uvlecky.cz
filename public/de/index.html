@@ -1013,7 +1013,10 @@ h1,h2,h3,h4{ margin:0; font-weight:600; color:var(--navy); }
 .doc-card-retired .doc-tags a{ color:var(--blue); text-decoration:underline; text-underline-offset:2px; }
 .doc-card-rent .doc-photo{ background:linear-gradient(160deg,#5B8FD0,#2E5C9A 60%,#1C2B4A); }
 .doc-card-rent .doc-icon{ width:86px; height:86px; color:rgba(255,255,255,.75); }
-.rent-badge{ position:absolute; left:16px; bottom:16px; padding:6px 12px; border-radius:999px; background:#fff; color:var(--navy); font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+/* Ordinace je bila a prosvetlena, stitek by na ni zmizel. */
+.doc-card-rent .doc-photo.has-img img{ object-position:50% 54%; }
+.doc-card-rent .doc-photo.has-img::after{ content:""; position:absolute; inset:auto 0 0 0; height:48%; z-index:1; pointer-events:none; background:linear-gradient(to top, rgba(16,32,64,.46), rgba(16,32,64,0)); }
+.rent-badge{ position:absolute; z-index:2; left:16px; bottom:16px; padding:6px 12px; border-radius:999px; background:#fff; color:var(--navy); font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
 /* ===================== VÁNOČNÍ VÝZDOBA (1. 12. – 6. 1.) =====================
    Obrázky vygenerované ve Figma (soubor „U Vlečky — Vánoční výzdoba webu"):
    girlanda, dvě baňky, větvička do rohu, rozmazané pozadí se stromkem.
@@ -1671,7 +1674,10 @@ body.has-cart .to-top{ bottom:208px; }
 </article>
 <!-- VOLNÉ ORDINACE K PRONÁJMU -->
 <article class="doc-card doc-card-rent reveal d3" id="pronajem">
-<div class="doc-photo"><svg class="doc-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" viewbox="0 0 24 24"><path d="M3 21h18"></path><path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"></path><path d="M10 21v-4h4v4"></path><circle cx="14.5" cy="11.5" r="1"></circle><path d="M9 7h6"></path></svg><span class="rent-badge" data-lang-cs="K pronájmu" data-lang-de="Zu vermieten" data-lang-en="To rent" data-lang-ru="Аренда" data-lang-ua="Оренда">Zu vermieten</span></div>
+<div class="doc-photo has-img"><picture>
+<source srcset="/images/ordinace-pronajem.webp" type="image/webp"/>
+<img alt="Freier Praxisraum zu vermieten in der Poliklinik U Vlečky, Ústí nad Labem" data-lang-de-alt="Freier Praxisraum zu vermieten in der Poliklinik U Vlečky, Ústí nad Labem" data-lang-en-alt="Vacant medical office to rent at Poliklinika U Vlečky, Ústí nad Labem" data-lang-ru-alt="Свободный кабинет в аренду в поликлинике U Vlečky, Усти-над-Лабем" data-lang-ua-alt="Вільний кабінет в оренду в поліклініці U Vlečky, Усті-над-Лабем" height="825" loading="lazy" src="/images/ordinace-pronajem.jpg" width="1100"/>
+</picture><span class="rent-badge" data-lang-cs="K pronájmu" data-lang-de="Zu vermieten" data-lang-en="To rent" data-lang-ru="Аренда" data-lang-ua="Оренда">Zu vermieten</span></div>
 <div class="doc-body">
 <h3 class="doc-name" data-lang-cs="Volné ordinace k pronájmu" data-lang-de="Freie Praxisräume zu vermieten" data-lang-en="Medical offices to rent" data-lang-ru="Свободные кабинеты в аренду" data-lang-ua="Вільні кабінети в оренду">Freie Praxisräume zu vermieten</h3>
 <span class="eyebrow" data-lang-cs="Pronájem ordinací" data-lang-de="Praxisräume zu vermieten" data-lang-en="Offices to rent" data-lang-ru="Аренда кабинетов" data-lang-ua="Оренда кабінетів">Praxisräume zu vermieten</span>
