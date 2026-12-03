@@ -1,0 +1,668 @@
+<!--
+  Pronájem ordinací a celého křídla polikliniky — samostatná stránka.
+  Vlastní stránka, ne blok na hlavní: kdo hledá „pronájem ordinace Ústí nad
+  Labem", hledá nemovitost, ne praktického lékaře, a blok uvnitř hlavní strany
+  se na takový dotaz skoro neukáže. Šablonu bere build-langs.py ze src/index.html.
+  Fotografie jednotlivých místností doplníme, až je majitelka nafotí.
+-->
+<script type="application/json" id="page-meta">{
+  "title": {
+    "cs": "Pronájem ordinace Ústí nad Labem — křídlo 127 m² | U Vlečky",
+    "en": "Medical offices to rent, Ústí nad Labem — 127 m² | U Vlečky",
+    "de": "Praxisräume zu vermieten, Ústí nad Labem — 127 m² | U Vlečky",
+    "ru": "Аренда кабинета, Усти-над-Лабем — крыло 127 м² | U Vlečky",
+    "ua": "Оренда кабінету, Усті-над-Лабем — крило 127 м² | U Vlečky"
+  },
+  "description": {
+    "cs": "Pronajmeme ordinace i celé křídlo polikliniky v Ústí nad Labem — 127 m², čekárna 40 m² s recepcí, dvě ordinace a zázemí, samostatný vstup z ulice. Parkování přímo v areálu.",
+    "en": "Medical offices and a whole clinic wing to rent in Ústí nad Labem — 127 m², a 40 m² waiting room with reception, two consulting rooms and facilities, a separate street entrance. Parking on site.",
+    "de": "Praxisräume und ein ganzer Poliklinik-Flügel zu vermieten in Ústí nad Labem — 127 m², Wartezimmer 40 m² mit Empfang, zwei Sprechzimmer und Nebenräume, eigener Eingang von der Straße. Parkplätze auf dem Gelände.",
+    "ru": "Сдаём кабинеты и целое крыло поликлиники в Усти-над-Лабем — 127 м², приёмная 40 м² с ресепшн, два кабинета и подсобные помещения, отдельный вход с улицы. Парковка на территории.",
+    "ua": "Здаємо кабінети та ціле крило поліклініки в Усті-над-Лабем — 127 м², приймальня 40 м² з ресепшн, два кабінети та підсобні приміщення, окремий вхід з вулиці. Паркування на території."
+  },
+  "keywords": {
+    "cs": "pronájem ordinace Ústí nad Labem, pronájem ordinací, lékařské prostory k pronájmu, ordinace k pronájmu Ústecký kraj, zdravotnické prostory pronájem, pronájem stomatologické ordinace, zubní ordinace k pronájmu Ústí nad Labem, pronájem křídla polikliniky, prostory pro soukromou praxi, nebytové prostory Ústí nad Labem, komerční prostory 127 m2, ordinace se samostatným vstupem, čekárna s recepcí, denní místnost s kuchyňkou, kartotéka, úklidová místnost, ordinace po rekonstrukci, zkolaudované ordinace, prostory pro pediatrii, prostory pro urologii, prostory pro endokrinologii, diabetologie ordinace pronájem, interna ordinace pronájem, kardiologie ordinace pronájem, chirurgie ambulance pronájem, Poliklinika U Vlečky pronájem, parkování v areálu polikliniky, pronájem ordinace Děčín, pronájem ordinace Teplice, pronájem ordinace Litoměřice",
+    "en": "medical office to rent Ústí nad Labem, consulting rooms to rent Czech Republic, clinic premises for rent, dental surgery to rent, whole clinic wing to rent, space for a private practice, commercial premises Ústí nad Labem, 127 m2 medical premises, separate street entrance, waiting room with reception, staff room with kitchenette, records room, newly refurbished consulting rooms, premises for paediatrics, premises for urology, premises for endocrinology, diabetology practice to rent, internal medicine practice to rent, cardiology practice to rent, surgery outpatient rooms to rent, Poliklinika U Vlečky, parking on site",
+    "de": "Praxisräume zu vermieten Ústí nad Labem, Arztpraxis mieten Tschechien, Praxisfläche zu vermieten, Zahnarztpraxis zu vermieten, ganzer Flügel zu vermieten, Räume für eine Privatpraxis, Gewerbefläche Ústí nad Labem, 127 m2 Praxisfläche, eigener Eingang von der Straße, Wartezimmer mit Empfang, Aufenthaltsraum mit Küchenzeile, Karteiraum, sanierte Praxisräume, Räume für Pädiatrie, Räume für Urologie, Räume für Endokrinologie, Diabetologie Praxis mieten, Innere Medizin Praxis mieten, Kardiologie Praxis mieten, Chirurgie Ambulanz mieten, Poliklinika U Vlečky, Parkplätze auf dem Gelände",
+    "ru": "аренда кабинета Усти-над-Лабем, аренда медицинского кабинета Чехия, медицинские помещения в аренду, стоматологический кабинет в аренду, аренда крыла поликлиники, помещение для частной практики Чехия, коммерческое помещение Усти-над-Лабем, помещение 127 м2, отдельный вход с улицы, приёмная с ресепшн, комната отдыха с кухней, картотека, кабинеты после ремонта, помещение для педиатрии, помещение для урологии, помещение для эндокринологии, аренда кабинета диабетолога, аренда кабинета терапевта, аренда кабинета кардиолога, аренда кабинета хирурга, поликлиника U Vlečky, парковка на территории, аренда кабинета Устецкий край",
+    "ua": "оренда кабінету Усті-над-Лабем, оренда медичного кабінету Чехія, медичні приміщення в оренду, стоматологічний кабінет в оренду, оренда крила поліклініки, приміщення для приватної практики Чехія, комерційне приміщення Усті-над-Лабем, приміщення 127 м2, окремий вхід з вулиці, приймальня з ресепшн, кімната відпочинку з кухнею, картотека, кабінети після ремонту, приміщення для педіатрії, приміщення для урології, приміщення для ендокринології, оренда кабінету діабетолога, оренда кабінету терапевта, оренда кабінету кардіолога, оренда кабінету хірурга, поліклініка U Vlečky, паркування на території, оренда кабінету Устецький край"
+  },
+  "schema": {
+    "cs": {
+      "@context": "https://schema.org",
+      "@type": "RealEstateListing",
+      "name": "Pronájem ordinace Ústí nad Labem — křídlo 127 m²",
+      "description": "Pronajmeme ordinace i celé křídlo polikliniky v Ústí nad Labem — 127 m², čekárna 40 m² s recepcí, dvě ordinace a zázemí, samostatný vstup z ulice. Parkování přímo v areálu.",
+      "url": "https://uvlecky.cz/pronajem-ordinaci/",
+      "datePosted": "2026-12-03",
+      "about": {
+        "@type": "Place",
+        "name": "Poliklinika U Vlečky — pravé křídlo k pronájmu",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "U Vlečky 3086/6",
+          "addressLocality": "Ústí nad Labem",
+          "postalCode": "400 01",
+          "addressCountry": "CZ"
+        },
+        "floorSize": {
+          "@type": "QuantitativeValue",
+          "value": 127,
+          "unitCode": "MTK"
+        },
+        "amenityFeature": [
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Čekárna s recepcí, zhruba 40 m²",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Ordinace lékaře",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Ordinace sestry",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Denní místnost s kuchyňkou",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Kartotéka",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Administrativní místnost",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Dvě WC — pro muže a pro ženy",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Úklidová místnost",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Samostatný vstup z ulice",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Vstup i z hlavního vchodu polikliniky",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Parkování přímo v areálu",
+            "value": true
+          }
+        ]
+      }
+    },
+    "en": {
+      "@context": "https://schema.org",
+      "@type": "RealEstateListing",
+      "name": "Medical offices to rent, Ústí nad Labem — 127 m²",
+      "description": "Medical offices and a whole clinic wing to rent in Ústí nad Labem — 127 m², a 40 m² waiting room with reception, two consulting rooms and facilities, a separate street entrance. Parking on site.",
+      "url": "https://uvlecky.cz/en/pronajem-ordinaci/",
+      "datePosted": "2026-12-03",
+      "about": {
+        "@type": "Place",
+        "name": "Poliklinika U Vlečky — right wing to rent",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "U Vlečky 3086/6",
+          "addressLocality": "Ústí nad Labem",
+          "postalCode": "400 01",
+          "addressCountry": "CZ"
+        },
+        "floorSize": {
+          "@type": "QuantitativeValue",
+          "value": 127,
+          "unitCode": "MTK"
+        },
+        "amenityFeature": [
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Waiting room with reception, about 40 m²",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Doctor's consulting room",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Nurse's room",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Staff room with a kitchenette",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Records room",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Administrative room",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Two toilets — men's and women's",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Cleaning room",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Separate entrance from the street",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Entrance from the clinic's main door too",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Parking on site",
+            "value": true
+          }
+        ]
+      }
+    },
+    "de": {
+      "@context": "https://schema.org",
+      "@type": "RealEstateListing",
+      "name": "Praxisräume zu vermieten, Ústí nad Labem — 127 m²",
+      "description": "Praxisräume und ein ganzer Poliklinik-Flügel zu vermieten in Ústí nad Labem — 127 m², Wartezimmer 40 m² mit Empfang, zwei Sprechzimmer und Nebenräume, eigener Eingang von der Straße. Parkplätze auf dem Gelände.",
+      "url": "https://uvlecky.cz/de/pronajem-ordinaci/",
+      "datePosted": "2026-12-03",
+      "about": {
+        "@type": "Place",
+        "name": "Poliklinika U Vlečky — rechter Flügel zu vermieten",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "U Vlečky 3086/6",
+          "addressLocality": "Ústí nad Labem",
+          "postalCode": "400 01",
+          "addressCountry": "CZ"
+        },
+        "floorSize": {
+          "@type": "QuantitativeValue",
+          "value": 127,
+          "unitCode": "MTK"
+        },
+        "amenityFeature": [
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Wartezimmer mit Empfang, ca. 40 m²",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Sprechzimmer des Arztes",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Zimmer der Schwester",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Aufenthaltsraum mit Küchenzeile",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Karteiraum",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Verwaltungsraum",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Zwei WC — für Damen und Herren",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Putzraum",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Eigener Eingang von der Straße",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Zugang auch über den Haupteingang",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Parkplätze auf dem Gelände",
+            "value": true
+          }
+        ]
+      }
+    },
+    "ru": {
+      "@context": "https://schema.org",
+      "@type": "RealEstateListing",
+      "name": "Аренда кабинета, Усти-над-Лабем — крыло 127 м²",
+      "description": "Сдаём кабинеты и целое крыло поликлиники в Усти-над-Лабем — 127 м², приёмная 40 м² с ресепшн, два кабинета и подсобные помещения, отдельный вход с улицы. Парковка на территории.",
+      "url": "https://uvlecky.cz/ru/pronajem-ordinaci/",
+      "datePosted": "2026-12-03",
+      "about": {
+        "@type": "Place",
+        "name": "Поликлиника U Vlečky — правое крыло в аренду",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "U Vlečky 3086/6",
+          "addressLocality": "Ústí nad Labem",
+          "postalCode": "400 01",
+          "addressCountry": "CZ"
+        },
+        "floorSize": {
+          "@type": "QuantitativeValue",
+          "value": 127,
+          "unitCode": "MTK"
+        },
+        "amenityFeature": [
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Приёмная с ресепшн, около 40 м²",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Кабинет врача",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Кабинет медсестры",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Комната отдыха с кухней",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Картотека",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Административное помещение",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Два санузла — мужской и женский",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Подсобка для уборки",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Отдельный вход с улицы",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Вход и через главный вход поликлиники",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Парковка на территории",
+            "value": true
+          }
+        ]
+      }
+    },
+    "ua": {
+      "@context": "https://schema.org",
+      "@type": "RealEstateListing",
+      "name": "Оренда кабінету, Усті-над-Лабем — крило 127 м²",
+      "description": "Здаємо кабінети та ціле крило поліклініки в Усті-над-Лабем — 127 м², приймальня 40 м² з ресепшн, два кабінети та підсобні приміщення, окремий вхід з вулиці. Паркування на території.",
+      "url": "https://uvlecky.cz/ua/pronajem-ordinaci/",
+      "datePosted": "2026-12-03",
+      "about": {
+        "@type": "Place",
+        "name": "Поліклініка U Vlečky — праве крило в оренду",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "U Vlečky 3086/6",
+          "addressLocality": "Ústí nad Labem",
+          "postalCode": "400 01",
+          "addressCountry": "CZ"
+        },
+        "floorSize": {
+          "@type": "QuantitativeValue",
+          "value": 127,
+          "unitCode": "MTK"
+        },
+        "amenityFeature": [
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Приймальня з ресепшн, близько 40 м²",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Кабінет лікаря",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Кабінет медсестри",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Кімната відпочинку з кухнею",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Картотека",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Адміністративне приміщення",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Два санвузли — чоловічий і жіночий",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Підсобка для прибирання",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Окремий вхід з вулиці",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Вхід і через головний вхід поліклініки",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Паркування на території",
+            "value": true
+          }
+        ]
+      }
+    }
+  }
+}</script>
+
+<style id="page-style">
+/* Převzato ze stránky praktického lékaře, ať se úvodní blok a karty chovají
+   stejně — šablona tyhle třídy nemá. */
+/* ===================== SUBPAGE: PRAKTICKÝ LÉKAŘ ===================== */
+.sub-hero{ padding:clamp(118px,15vh,150px) 0 56px; background:linear-gradient(180deg,#E7F1FB 0%,#F4F9FD 100%); }
+.sub-hero-grid{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:44px; align-items:center; }
+.sub-hero .eyebrow{ display:block; margin-bottom:16px; }
+.sub-hero h1{ font-family:var(--display); font-size:clamp(38px,5.2vw,62px); line-height:1.02; letter-spacing:-0.01em; font-weight:600; }
+.sub-hero h1 em{ display:block; font-style:italic; font-weight:500; color:var(--blue); font-size:0.62em; margin-top:10px; }
+.sub-lead{ font-size:clamp(16px,1.7vw,18.5px); color:var(--ink-soft); max-width:52ch; margin-top:20px; }
+.sub-lead strong{ color:var(--navy); }
+.sub-cta{ display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+.sub-facts{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:34px; }
+.sub-fact{ background:var(--white); border-radius:18px; padding:14px 16px; }
+.sub-fact .k{ font-size:10.5px; text-transform:uppercase; letter-spacing:0.16em; color:var(--blue); font-weight:600; }
+.sub-fact .v{ font-size:14.5px; font-weight:600; color:var(--navy); margin-top:4px; line-height:1.35; }
+.sub-photo{ position:relative; border-radius:32px; overflow:hidden; aspect-ratio:1/1; background:#EEF4FB; }
+.sub-photo img{ width:100%; height:100%; object-fit:cover; }
+.sub-photo .tag{ position:absolute; left:16px; right:16px; bottom:16px; padding:14px 18px; border-radius:18px; background:rgba(255,255,255,0.92); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); font-size:13.5px; color:var(--ink-soft); }
+.sub-photo .tag strong{ display:block; color:var(--navy); font-size:15px; }
+@media (max-width:900px){ .sub-hero-grid{ grid-template-columns:1fr; } .sub-photo{ max-width:440px; } .sub-facts{ grid-template-columns:1fr 1fr; } }
+
+.care-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.care-card{ padding:28px 24px; }
+.care-card h3{ font-family:var(--body); font-size:16.5px; font-weight:700; margin:14px 0 8px; }
+.care-card p{ font-size:14px; color:var(--ink-soft); }
+.care-ic{ width:48px; height:48px; border-radius:50%; border:1.6px solid var(--navy); color:var(--navy); display:flex; align-items:center; justify-content:center; }
+.care-ic svg{ width:24px; height:24px; }
+@media (max-width:900px){ .care-grid{ grid-template-columns:1fr 1fr; } }
+@media (max-width:520px){ .care-grid{ grid-template-columns:1fr; } }
+
+.steps{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; counter-reset:step; }
+.step{ padding:28px 24px; background:var(--white); border-radius:28px; position:relative; }
+.step::before{ counter-increment:step; content:counter(step); display:flex; align-items:center; justify-content:center; width:40px; height:40px; border-radius:50%; background:var(--navy); color:var(--white); font-family:var(--display); font-size:22px; font-weight:600; margin-bottom:14px; }
+.step h3{ font-family:var(--body); font-size:16.5px; font-weight:700; margin-bottom:6px; }
+.step p{ font-size:14px; color:var(--ink-soft); }
+@media (max-width:900px){ .steps{ grid-template-columns:1fr; } }
+
+.foreign{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.foreign .card{ padding:30px 28px; }
+.foreign h3{ font-family:var(--display); font-size:24px; margin-bottom:10px; }
+.foreign p{ font-size:14.5px; color:var(--ink-soft); }
+.foreign .badges{ display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+.foreign .badges span{ padding:8px 14px; border-radius:999px; background:var(--blue-mist); color:var(--navy); font-weight:600; font-size:13px; }
+@media (max-width:900px){ .foreign{ grid-template-columns:1fr; } }
+.cta-band{ margin-top:34px; text-align:center; }
+.cta-band .btn{ margin:6px; }
+
+.need-chips{ list-style:none; margin:28px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }
+.need-chips li{ padding:10px 16px; border-radius:999px; background:var(--white); color:var(--navy); font-size:14.5px; font-weight:600; box-shadow:0 6px 18px -12px rgba(15,40,80,.35); border:1px solid rgba(40,90,160,.12); }
+.need-note{ margin-top:18px; text-align:center; font-size:13.5px; color:var(--ink-soft); }
+
+.svc-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:28px; }
+.svc-card{ padding:26px 22px; display:flex; flex-direction:column; gap:10px; }
+.svc-card h3{ font-family:var(--body); font-size:16.5px; font-weight:700; line-height:1.3; }
+.svc-card p{ font-size:14px; color:var(--ink-soft); flex:1; }
+.svc-meta{ display:flex; justify-content:space-between; align-items:baseline; font-size:14px; color:var(--ink-soft); }
+.svc-meta strong{ font-size:22px; color:var(--navy); }
+.svc-card .btn{ align-self:flex-start; }
+@media (max-width:900px){ .svc-grid{ grid-template-columns:1fr; } }
+
+.btn-exam{ background:linear-gradient(135deg,#3E6BA0 0%,#1C2B4A 100%); color:#fff; box-shadow:0 14px 30px -14px rgba(91,33,182,.8); }
+.btn-exam:hover{ filter:brightness(1.08); transform:translateY(-2px); }
+.btn-exam svg, .btn-reg svg{ width:19px; height:19px; flex:none; }
+.btn-reg{ text-align:left; }
+.btn-2l{ display:flex; flex-direction:column; line-height:1.2; }
+.btn-2l small{ font-size:12px; font-weight:500; opacity:.75; }
+.reg-only{ display:grid; grid-template-columns:1.3fr 1fr; gap:16px; margin-top:28px; }
+.reg-only-main, .reg-only-side{ border-radius:26px; padding:26px; display:flex; flex-direction:column; align-items:flex-start; gap:10px; }
+.reg-only-main{ background:linear-gradient(135deg,#1C2B4A,#2E4A7D); color:#fff; }
+.reg-only-main .kicker{ color:#A9C8EC; }
+.reg-only-main h3{ font-family:var(--display); font-size:34px; font-weight:600; margin:0; color:#fff; }
+.reg-only-main .btn-primary{ background:#fff; color:var(--navy); }
+.reg-only-main .btn-primary svg{ width:18px; height:18px; }
+.reg-note{ font-size:13.5px; color:#D6E4F5; margin:0; }
+.reg-only-side{ background:linear-gradient(135deg,#EAF3FB,#DCEAF7); }
+.reg-only-side .kicker{ color:var(--blue); }
+.reg-only-side p{ margin:0 0 6px; color:var(--ink-soft); }
+.kicker{ font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
+@media (max-width:820px){ .reg-only{ grid-template-columns:1fr; } .reg-only-main h3{ font-size:28px; } }
+
+/* Rozklikávací nabídky: stejná logika jako u ceníku odběrů, jen širší. */
+
+.rent-list{ display:flex; flex-direction:column; gap:14px; }
+.rent-item{ background:var(--white); border-radius:22px; padding:4px 6px;
+  box-shadow:0 1px 0 rgba(28,43,74,.06), 0 18px 40px -30px rgba(28,43,74,.5); }
+.rent-item > summary{ list-style:none; cursor:pointer; display:flex; align-items:center;
+  gap:14px; padding:18px 18px; border-radius:20px; }
+.rent-item > summary::-webkit-details-marker{ display:none; }
+.rent-item summary h3{ font-family:var(--body); font-size:17px; font-weight:700;
+  color:var(--navy); margin:0; }
+.rent-item summary small{ display:block; margin-top:3px; font-size:13px; color:var(--ink-soft); }
+.rent-ic{ flex:none; width:46px; height:46px; border-radius:16px; display:flex;
+  align-items:center; justify-content:center; color:#fff;
+  background:linear-gradient(135deg,var(--violet) 0%,var(--blue-2) 100%); }
+.rent-ic svg{ width:22px; height:22px; }
+.rent-more{ flex:none; margin-left:auto; color:var(--blue); font-size:13px; font-weight:700; }
+.rent-item[open] .rent-more{ opacity:.45; }
+.rent-item > div{ padding:0 20px 20px 78px; color:var(--ink-soft); line-height:1.65; }
+.rent-item.rent-main{ box-shadow:0 0 0 2px rgba(62,107,160,.3), 0 22px 46px -28px rgba(28,43,74,.55); }
+/* Výměry pod sebou na úzkém displeji, ať se čísla nelámou. */
+@media (max-width:620px){
+  .rent-item > summary{ padding:16px 14px; gap:12px; }
+  .rent-item > div{ padding:0 16px 18px 16px; }
+  .rent-more{ display:none; }
+}
+.spec-tags{ display:flex; flex-wrap:wrap; gap:10px; }
+.spec-tags span{ background:var(--white); border:1.5px solid rgba(62,107,160,.22);
+  color:var(--navy); border-radius:999px; padding:9px 16px; font-weight:600; font-size:14.5px; }
+.rent-contact{ display:flex; flex-wrap:wrap; gap:12px; margin-top:18px; }
+</style>
+
+<div id="page-main">
+
+<section class="sub-hero" aria-labelledby="rent-h1">
+<div class="container sub-hero-grid">
+<div>
+<span class="eyebrow" data-lang-cs="Pronájem prostor · Poliklinika U Vlečky" data-lang-en="Premises to rent · Poliklinika U Vlečky" data-lang-de="Räume zu vermieten · Poliklinika U Vlečky" data-lang-ru="Аренда помещений · Поликлиника U Vlečky" data-lang-ua="Оренда приміщень · Поліклініка U Vlečky">Pronájem prostor · Poliklinika U Vlečky</span>
+<h1 id="rent-h1" data-lang-cs="Pronajmeme celé křídlo polikliniky &lt;em&gt;127 m² se samostatným vstupem&lt;/em&gt;" data-lang-en="A whole clinic wing to rent &lt;em&gt;127 m² with its own entrance&lt;/em&gt;" data-lang-de="Ganzer Poliklinik-Flügel zu vermieten &lt;em&gt;127 m² mit eigenem Eingang&lt;/em&gt;" data-lang-ru="Сдаём целое крыло поликлиники &lt;em&gt;127 м² с отдельным входом&lt;/em&gt;" data-lang-ua="Здаємо ціле крило поліклініки &lt;em&gt;127 м² з окремим входом&lt;/em&gt;">Pronajmeme celé křídlo polikliniky <em>127 m² se samostatným vstupem</em></h1>
+<p class="sub-lead" data-lang-cs="V Poliklinice U Vlečky v Ústí nad Labem nabízíme k pronájmu &lt;strong&gt;samostatné křídlo o výměře 127 m²&lt;/strong&gt; — čekárnu s recepcí, dvě ordinace a kompletní zázemí. Křídlo má vlastní vstup z ulice i přístup z hlavního vchodu polikliniky, takže funguje jako nezávislá jednotka. Pronajmout lze i jednotlivé ordinace nebo stomatologickou ordinaci s vlastní čekárnou." data-lang-en="At Poliklinika U Vlečky in Ústí nad Labem we offer &lt;strong&gt;a self-contained wing of 127 m²&lt;/strong&gt; — a waiting room with reception, two consulting rooms and all the facilities. The wing has its own street entrance as well as access from the clinic's main door, so it works as an independent unit. Single consulting rooms and a dental surgery with its own waiting room are available too." data-lang-de="In der Poliklinik U Vlečky in Ústí nad Labem vermieten wir &lt;strong&gt;einen eigenständigen Flügel mit 127 m²&lt;/strong&gt; — Wartezimmer mit Empfang, zwei Sprechzimmer und alle Nebenräume. Der Flügel hat einen eigenen Eingang von der Straße und zusätzlich Zugang über den Haupteingang, funktioniert also als unabhängige Einheit. Einzelne Sprechzimmer und eine Zahnarztpraxis mit eigenem Wartezimmer sind ebenfalls zu haben." data-lang-ru="В поликлинике U Vlečky в Усти-над-Лабем сдаём &lt;strong&gt;самостоятельное крыло площадью 127 м²&lt;/strong&gt; — приёмную с ресепшн, два кабинета и все подсобные помещения. У крыла свой вход с улицы и проход через главный вход поликлиники, так что это полностью независимая единица. Можно арендовать и отдельные кабинеты или стоматологический кабинет со своей приёмной." data-lang-ua="У поліклініці U Vlečky в Усті-над-Лабем здаємо &lt;strong&gt;самостійне крило площею 127 м²&lt;/strong&gt; — приймальню з ресепшн, два кабінети та всі підсобні приміщення. Крило має власний вхід з вулиці та прохід через головний вхід поліклініки, тож це цілком незалежна одиниця. Можна орендувати й окремі кабінети або стоматологічний кабінет із власною приймальнею.">V Poliklinice U Vlečky v Ústí nad Labem nabízíme k pronájmu <strong>samostatné křídlo o výměře 127 m²</strong> — čekárnu s recepcí, dvě ordinace a kompletní zázemí. Křídlo má vlastní vstup z ulice i přístup z hlavního vchodu polikliniky, takže funguje jako nezávislá jednotka. Pronajmout lze i jednotlivé ordinace nebo stomatologickou ordinaci s vlastní čekárnou.</p>
+<div class="sub-cta">
+<a class="btn btn-primary btn-reg" href="tel:+420776540503"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.68 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.32 1.85.55 2.81.68A2 2 0 0 1 22 16.92Z"></path></svg><span class="btn-2l"><span data-lang-cs="Zavolat · +420 776 540 503" data-lang-en="Call · +420 776 540 503" data-lang-de="Anrufen · +420 776 540 503" data-lang-ru="Позвонить · +420 776 540 503" data-lang-ua="Зателефонувати · +420 776 540 503">Zavolat · +420 776 540 503</span><small data-lang-cs="Evžen Zorič, provozní ředitel" data-lang-en="Evžen Zorič, operations director" data-lang-de="Evžen Zorič, Betriebsleiter" data-lang-ru="Евжен Зорич, исполнительный директор" data-lang-ua="Євжен Зоріч, виконавчий директор">Evžen Zorič, provozní ředitel</small></span></a>
+<a class="btn btn-outline" href="mailto:yauhen.zorych@zoryx.app"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m2 7 10 6 10-6"></path></svg><span data-lang-cs="Napsat e-mail" data-lang-en="Send an e-mail" data-lang-de="E-Mail schreiben" data-lang-ru="Написать письмо" data-lang-ua="Написати листа">Napsat e-mail</span></a>
+</div>
+<div class="sub-facts">
+<div class="sub-fact"><div class="k" data-lang-cs="Výměra" data-lang-en="Floor area" data-lang-de="Fläche" data-lang-ru="Площадь" data-lang-ua="Площа">Výměra</div><div class="v" data-lang-cs="127 m²" data-lang-en="127 m²" data-lang-de="127 m²" data-lang-ru="127 м²" data-lang-ua="127 м²">127 m²</div></div>
+<div class="sub-fact"><div class="k" data-lang-cs="Čekárna" data-lang-en="Waiting room" data-lang-de="Wartezimmer" data-lang-ru="Приёмная" data-lang-ua="Приймальня">Čekárna</div><div class="v" data-lang-cs="Zhruba 40 m²" data-lang-en="About 40 m²" data-lang-de="Rund 40 m²" data-lang-ru="Около 40 м²" data-lang-ua="Близько 40 м²">Zhruba 40 m²</div></div>
+<div class="sub-fact"><div class="k" data-lang-cs="Vstup" data-lang-en="Entrance" data-lang-de="Eingang" data-lang-ru="Вход" data-lang-ua="Вхід">Vstup</div><div class="v" data-lang-cs="Samostatný z ulice" data-lang-en="Separate, from the street" data-lang-de="Eigener von der Straße" data-lang-ru="Отдельный с улицы" data-lang-ua="Окремий з вулиці">Samostatný z ulice</div></div>
+<div class="sub-fact"><div class="k" data-lang-cs="Parkování" data-lang-en="Parking" data-lang-de="Parken" data-lang-ru="Парковка" data-lang-ua="Паркування">Parkování</div><div class="v" data-lang-cs="Přímo v areálu" data-lang-en="On site" data-lang-de="Auf dem Gelände" data-lang-ru="На территории" data-lang-ua="На території">Přímo v areálu</div></div>
+</div>
+</div>
+<figure class="sub-photo"><picture><source srcset="/images/ordinace-pronajem.webp" type="image/webp"/><img alt="Volná ordinace k pronájmu v Poliklinice U Vlečky, Ústí nad Labem" data-lang-en-alt="Vacant medical office to rent at Poliklinika U Vlečky, Ústí nad Labem" data-lang-de-alt="Freier Praxisraum zu vermieten in der Poliklinik U Vlečky, Ústí nad Labem" data-lang-ru-alt="Свободный кабинет в аренду в поликлинике U Vlečky, Усти-над-Лабем" data-lang-ua-alt="Вільний кабінет в оренду в поліклініці U Vlečky, Усті-над-Лабем" height="825" src="/images/ordinace-pronajem.jpg" width="1100"/></picture><figcaption class="tag"><strong>Poliklinika U Vlečky</strong><span>U Vlečky 3086/6, Ústí nad Labem</span></figcaption></figure>
+</div>
+</section>
+<section class="section" style="background:#FFFFFF;">
+<div class="container">
+<div class="section-head reveal">
+<span class="eyebrow" data-lang-cs="Dispozice" data-lang-en="Layout" data-lang-de="Grundriss" data-lang-ru="Планировка" data-lang-ua="Планування">Dispozice</span>
+<div aria-hidden="true" class="ornament"><i></i></div>
+<h2 data-lang-cs="Co ke křídlu &lt;em&gt;patří&lt;/em&gt;" data-lang-en="What the wing &lt;em&gt;includes&lt;/em&gt;" data-lang-de="Was zum Flügel &lt;em&gt;gehört&lt;/em&gt;" data-lang-ru="Что входит &lt;em&gt;в крыло&lt;/em&gt;" data-lang-ua="Що входить &lt;em&gt;у крило&lt;/em&gt;">Co ke křídlu <em>patří</em></h2>
+</div>
+<div class="care-grid">
+<div class="card care-card reveal"><div class="care-ic"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="M4 18v-5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5"></path><path d="M4 18h16M7 11V8a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3"></path><path d="M6 18v2M18 18v2"></path></svg></div><h3 data-lang-cs="Čekárna s recepcí" data-lang-en="Waiting room with reception" data-lang-de="Wartezimmer mit Empfang" data-lang-ru="Приёмная с ресепшн" data-lang-ua="Приймальня з ресепшн">Čekárna s recepcí</h3><p data-lang-cs="Prostorná čekárna zhruba 40 m² s místem pro recepci — vlastní, ne sdílená s poliklinikou." data-lang-en="A spacious waiting room of about 40 m² with room for a reception desk — your own, not shared with the clinic." data-lang-de="Großzügiges Wartezimmer mit rund 40 m² und Platz für einen Empfang — eigenes, nicht mit der Poliklinik geteilt." data-lang-ru="Просторная приёмная около 40 м² с местом под ресепшн — своя, не общая с поликлиникой." data-lang-ua="Простора приймальня близько 40 м² з місцем під ресепшн — власна, не спільна з поліклінікою.">Prostorná čekárna zhruba 40 m² s místem pro recepci — vlastní, ne sdílená s poliklinikou.</p></div>
+<div class="card care-card reveal d1"><div class="care-ic"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="M3 21h18"></path><path d="M6 21V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v17"></path><path d="M12 21V8a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v13"></path><path d="M9.5 12h.01M15.5 15h.01"></path></svg></div><h3 data-lang-cs="Dvě ordinace" data-lang-en="Two consulting rooms" data-lang-de="Zwei Sprechzimmer" data-lang-ru="Два кабинета" data-lang-ua="Два кабінети">Dvě ordinace</h3><p data-lang-cs="Ordinace lékaře a ordinace sestry. Po rekonstrukci, zkolaudované a připravené k nastěhování." data-lang-en="A doctor's room and a nurse's room. Refurbished, approved for use and ready to move into." data-lang-de="Sprechzimmer des Arztes und Zimmer der Schwester. Saniert, abgenommen und bezugsfertig." data-lang-ru="Кабинет врача и кабинет медсестры. После ремонта, приняты в эксплуатацию, готовы к заезду." data-lang-ua="Кабінет лікаря і кабінет медсестри. Після ремонту, прийняті в експлуатацію, готові до заїзду.">Ordinace lékaře a ordinace sestry. Po rekonstrukci, zkolaudované a připravené k nastěhování.</p></div>
+<div class="card care-card reveal d2"><div class="care-ic"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="M4 8h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8Z"></path><path d="M16 9h2a2 2 0 1 1 0 4h-2"></path><path d="M4 21h14"></path><path d="M8 3v2M12 2v3"></path></svg></div><h3 data-lang-cs="Denní místnost s kuchyňkou" data-lang-en="Staff room with a kitchenette" data-lang-de="Aufenthaltsraum mit Küchenzeile" data-lang-ru="Комната отдыха с кухней" data-lang-ua="Кімната відпочинку з кухнею">Denní místnost s kuchyňkou</h3><p data-lang-cs="Zázemí pro personál, kde se dá v klidu naobědvat i vydechnout mezi pacienty." data-lang-en="A place for your staff to have lunch and take a break between patients." data-lang-de="Rückzugsraum fürs Personal — Mittagspause und Durchatmen zwischen den Patienten." data-lang-ru="Место для персонала — спокойно пообедать и выдохнуть между пациентами." data-lang-ua="Місце для персоналу — спокійно пообідати й видихнути між пацієнтами.">Zázemí pro personál, kde se dá v klidu naobědvat i vydechnout mezi pacienty.</p></div>
+<div class="card care-card reveal d3"><div class="care-ic"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 10h18M9 4v16M9 14h6"></path></svg></div><h3 data-lang-cs="Kartotéka" data-lang-en="Records room" data-lang-de="Karteiraum" data-lang-ru="Картотека" data-lang-ua="Картотека">Kartotéka</h3><p data-lang-cs="Samostatná místnost na zdravotnickou dokumentaci, oddělená od ordinací." data-lang-en="A separate room for medical records, away from the consulting rooms." data-lang-de="Eigener Raum für die Krankenakten, getrennt von den Sprechzimmern." data-lang-ru="Отдельная комната под медицинскую документацию, в стороне от кабинетов." data-lang-ua="Окрема кімната під медичну документацію, окремо від кабінетів.">Samostatná místnost na zdravotnickou dokumentaci, oddělená od ordinací.</p></div>
+<div class="card care-card reveal"><div class="care-ic"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M2 21h20M8 9h8M8 12h5"></path></svg></div><h3 data-lang-cs="Administrativní místnost" data-lang-en="Administrative room" data-lang-de="Verwaltungsraum" data-lang-ru="Административное помещение" data-lang-ua="Адміністративне приміщення">Administrativní místnost</h3><p data-lang-cs="Kancelář pro vedení praxe, účetnictví a papíry — mimo prostor pro pacienty." data-lang-en="An office for running the practice, bookkeeping and paperwork — away from patient areas." data-lang-de="Büro für Praxisführung, Buchhaltung und Papierkram — abseits der Patientenbereiche." data-lang-ru="Кабинет под управление практикой, бухгалтерию и бумаги — вне зоны пациентов." data-lang-ua="Кабінет під управління практикою, бухгалтерію та папери — поза зоною пацієнтів.">Kancelář pro vedení praxe, účetnictví a papíry — mimo prostor pro pacienty.</p></div>
+<div class="card care-card reveal d1"><div class="care-ic"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="M12 3s5 5.5 5 9a5 5 0 0 1-10 0c0-3.5 5-9 5-9Z"></path><path d="M9 21h6"></path></svg></div><h3 data-lang-cs="Dvě WC a úklidová místnost" data-lang-en="Two toilets and a cleaning room" data-lang-de="Zwei WC und Putzraum" data-lang-ru="Два санузла и подсобка" data-lang-ua="Два санвузли та підсобка">Dvě WC a úklidová místnost</h3><p data-lang-cs="Oddělené WC pro muže a pro ženy a samostatná úklidová místnost." data-lang-en="Separate men's and women's toilets and a dedicated cleaning room." data-lang-de="Getrennte Damen- und Herren-WC sowie ein eigener Putzraum." data-lang-ru="Раздельные мужской и женский санузлы и отдельная подсобка для уборки." data-lang-ua="Роздільні чоловічий і жіночий санвузли та окрема підсобка для прибирання.">Oddělené WC pro muže a pro ženy a samostatná úklidová místnost.</p></div>
+<div class="card care-card reveal d2"><div class="care-ic"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="M14 3h4a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-4"></path><path d="M10 17l-5-5 5-5"></path><path d="M5 12h9"></path></svg></div><h3 data-lang-cs="Samostatný vstup" data-lang-en="Its own entrance" data-lang-de="Eigener Eingang" data-lang-ru="Отдельный вход" data-lang-ua="Окремий вхід">Samostatný vstup</h3><p data-lang-cs="Vlastní vchod z ulice a zároveň přístup z hlavního vchodu polikliniky. Pacienti chodí jen k vám." data-lang-en="Your own door from the street plus access from the clinic's main entrance. Patients come to you only." data-lang-de="Eigener Zugang von der Straße und zusätzlich über den Haupteingang der Poliklinik. Die Patienten kommen nur zu Ihnen." data-lang-ru="Свой вход с улицы и доступ через главный вход поликлиники. Пациенты идут только к вам." data-lang-ua="Свій вхід з вулиці та доступ через головний вхід поліклініки. Пацієнти йдуть лише до вас.">Vlastní vchod z ulice a zároveň přístup z hlavního vchodu polikliniky. Pacienti chodí jen k vám.</p></div>
+<div class="card care-card reveal d3"><div class="care-ic"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"></rect><path d="M9.5 17V7.5h3.2a2.8 2.8 0 0 1 0 5.6H9.5"></path></svg></div><h3 data-lang-cs="Parkování v areálu" data-lang-en="Parking on site" data-lang-de="Parken auf dem Gelände" data-lang-ru="Парковка на территории" data-lang-ua="Паркування на території">Parkování v areálu</h3><p data-lang-cs="Pacienti i personál zaparkují přímo u budovy, bez hledání místa v ulicích." data-lang-en="Patients and staff park right by the building, no hunting for a space on the street." data-lang-de="Patienten und Personal parken direkt am Gebäude, ohne Platzsuche auf der Straße." data-lang-ru="Пациенты и персонал паркуются прямо у здания, без поиска места на улице." data-lang-ua="Пацієнти й персонал паркуються просто біля будівлі, без пошуку місця на вулиці.">Pacienti i personál zaparkují přímo u budovy, bez hledání místa v ulicích.</p></div>
+</div>
+</div>
+</section>
+<section class="section" style="background:linear-gradient(180deg,#F4F9FD 0%,#EAF3FB 100%);">
+<div class="container">
+<div class="section-head reveal">
+<span class="eyebrow" data-lang-cs="Nabídka" data-lang-en="Offer" data-lang-de="Angebot" data-lang-ru="Предложение" data-lang-ua="Пропозиція">Nabídka</span>
+<div aria-hidden="true" class="ornament"><i></i></div>
+<h2 data-lang-cs="Co nabízíme &lt;em&gt;k pronájmu&lt;/em&gt;" data-lang-en="What we &lt;em&gt;have to let&lt;/em&gt;" data-lang-de="Was wir &lt;em&gt;vermieten&lt;/em&gt;" data-lang-ru="Что мы &lt;em&gt;сдаём&lt;/em&gt;" data-lang-ua="Що ми &lt;em&gt;здаємо&lt;/em&gt;">Co nabízíme <em>k pronájmu</em></h2>
+</div>
+<div class="rent-list">
+<details class="rent-item rent-main reveal" open>
+<summary><span class="rent-ic"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="M3 21h18"></path><path d="M5 21V7l7-4 7 4v14"></path><path d="M10 21v-5h4v5"></path></svg></span><span><h3 data-lang-cs="Celé křídlo polikliniky — 127 m²" data-lang-en="The whole clinic wing — 127 m²" data-lang-de="Der ganze Flügel — 127 m²" data-lang-ru="Целое крыло поликлиники — 127 м²" data-lang-ua="Ціле крило поліклініки — 127 м²">Celé křídlo polikliniky — 127 m²</h3><small data-lang-cs="Samostatná jednotka s vlastním vstupem" data-lang-en="A self-contained unit with its own entrance" data-lang-de="Eigenständige Einheit mit eigenem Eingang" data-lang-ru="Самостоятельная единица со своим входом" data-lang-ua="Самостійна одиниця з власним входом">Samostatná jednotka s vlastním vstupem</small></span><span class="rent-more" data-lang-cs="Rozbalit" data-lang-en="Show more" data-lang-de="Mehr zeigen" data-lang-ru="Подробнее" data-lang-ua="Детальніше">Rozbalit</span></summary>
+<div><p data-lang-cs="Nejzajímavější možnost: celé křídlo o výměře 127 m², ze kterého je zhruba 40 m² čekárna s recepcí. K dispozici jsou dvě ordinace — lékařská a sesterská —, denní místnost s kuchyňkou, kartotéka, administrativní místnost, dvě WC pro muže a pro ženy a úklidová místnost. Křídlo má samostatný vstup z ulice i přístup z hlavního vchodu polikliniky, takže si ho můžete provozovat zcela nezávisle. Ideální pro menší kliniku nebo soukromou praxi, která chce být ve zdravotnickém domě, ale pod svou vlastní vlajkou." data-lang-en="The most interesting option: a whole wing of 127 m², of which roughly 40 m² is the waiting room with reception. It holds two consulting rooms — doctor's and nurse's —, a staff room with a kitchenette, a records room, an administrative room, two toilets for men and women and a cleaning room. The wing has its own street entrance as well as access from the clinic's main door, so you can run it entirely independently. Ideal for a smaller clinic or a private practice that wants to sit inside a medical building but under its own name." data-lang-de="Die interessanteste Variante: ein ganzer Flügel mit 127 m², davon rund 40 m² Wartezimmer mit Empfang. Dazu zwei Sprechzimmer — Arzt und Schwester —, ein Aufenthaltsraum mit Küchenzeile, ein Karteiraum, ein Verwaltungsraum, zwei WC für Damen und Herren sowie ein Putzraum. Der Flügel hat einen eigenen Eingang von der Straße und zusätzlich Zugang über den Haupteingang, lässt sich also völlig unabhängig betreiben. Ideal für eine kleinere Klinik oder eine Privatpraxis, die in einem Ärztehaus sitzen, aber unter eigenem Namen arbeiten will." data-lang-ru="Самое интересное предложение: целое крыло площадью 127 м², из которых около 40 м² — приёмная с ресепшн. В распоряжении два кабинета — врача и медсестры, комната отдыха с кухней, картотека, административное помещение, два санузла для мужчин и женщин и подсобка для уборки. У крыла отдельный вход с улицы и доступ через главный вход поликлиники, так что работать можно полностью самостоятельно. Идеально для небольшой клиники или частной практики, которая хочет быть в медицинском здании, но под своим именем." data-lang-ua="Найцікавіша пропозиція: ціле крило площею 127 м², з яких близько 40 м² — приймальня з ресепшн. У розпорядженні два кабінети — лікаря і медсестри, кімната відпочинку з кухнею, картотека, адміністративне приміщення, два санвузли для чоловіків і жінок та підсобка для прибирання. Крило має окремий вхід з вулиці та доступ через головний вхід поліклініки, тож працювати можна цілком самостійно. Ідеально для невеликої клініки чи приватної практики, яка хоче бути в медичній будівлі, але під власним іменем.">Nejzajímavější možnost: celé křídlo o výměře 127 m², ze kterého je zhruba 40 m² čekárna s recepcí. K dispozici jsou dvě ordinace — lékařská a sesterská —, denní místnost s kuchyňkou, kartotéka, administrativní místnost, dvě WC pro muže a pro ženy a úklidová místnost. Křídlo má samostatný vstup z ulice i přístup z hlavního vchodu polikliniky, takže si ho můžete provozovat zcela nezávisle. Ideální pro menší kliniku nebo soukromou praxi, která chce být ve zdravotnickém domě, ale pod svou vlastní vlajkou.</p></div>
+</details>
+<details class="rent-item reveal">
+<summary><span class="rent-ic"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="M12 3c-3 0-5 1.5-5 4 0 3 1 5 1.5 8 .3 1.8.8 3 1.6 3s1.1-1.2 1.4-3c.2-1 .3-1.5.5-1.5s.3.5.5 1.5c.3 1.8.6 3 1.4 3s1.3-1.2 1.6-3C16 12 17 10 17 7c0-2.5-2-4-5-4Z"></path></svg></span><span><h3 data-lang-cs="Stomatologická ordinace s vlastní čekárnou" data-lang-en="Dental surgery with its own waiting room" data-lang-de="Zahnarztpraxis mit eigenem Wartezimmer" data-lang-ru="Стоматологический кабинет со своей приёмной" data-lang-ua="Стоматологічний кабінет із власною приймальнею">Stomatologická ordinace s vlastní čekárnou</h3><small data-lang-cs="Samostatně, mimo křídlo" data-lang-en="Separate, outside the wing" data-lang-de="Separat, außerhalb des Flügels" data-lang-ru="Отдельно, вне крыла" data-lang-ua="Окремо, поза крилом">Samostatně, mimo křídlo</small></span><span class="rent-more" data-lang-cs="Rozbalit" data-lang-en="Show more" data-lang-de="Mehr zeigen" data-lang-ru="Подробнее" data-lang-ua="Детальніше">Rozbalit</span></summary>
+<div><p data-lang-cs="Zubní ordinace v poliklinice zůstává k pronájmu samostatně a má vlastní čekárnu. Nabízíme ji nezávisle na pravém křídle — hodí se pro zubního lékaře nebo dentální hygienu, která chce začít v zavedeném zdravotnickém domě." data-lang-en="The dental surgery in the clinic is let separately and has its own waiting room. We offer it independently of the right wing — a good fit for a dentist or a dental hygienist starting out in an established medical building." data-lang-de="Die Zahnarztpraxis im Haus wird separat vermietet und hat ein eigenes Wartezimmer. Wir bieten sie unabhängig vom rechten Flügel an — passend für einen Zahnarzt oder eine Dentalhygiene, die in einem eingeführten Ärztehaus starten möchte." data-lang-ru="Стоматологический кабинет в поликлинике сдаётся отдельно и имеет свою приёмную. Предлагаем его независимо от правого крыла — подойдёт стоматологу или гигиенисту, который хочет начать в сложившемся медицинском здании." data-lang-ua="Стоматологічний кабінет у поліклініці здається окремо й має власну приймальню. Пропонуємо його незалежно від правого крила — підійде стоматологу або гігієністу, який хоче почати в усталеній медичній будівлі.">Zubní ordinace v poliklinice zůstává k pronájmu samostatně a má vlastní čekárnu. Nabízíme ji nezávisle na pravém křídle — hodí se pro zubního lékaře nebo dentální hygienu, která chce začít v zavedeném zdravotnickém domě.</p></div>
+</details>
+<details class="rent-item reveal">
+<summary><span class="rent-ic"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="M3 21h18"></path><path d="M6 21V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v17"></path><path d="M12 21V8a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v13"></path><path d="M9.5 12h.01M15.5 15h.01"></path></svg></span><span><h3 data-lang-cs="Dvě ordinace v pravém křídle" data-lang-en="Two consulting rooms in the right wing" data-lang-de="Zwei Sprechzimmer im rechten Flügel" data-lang-ru="Два кабинета в правом крыле" data-lang-ua="Два кабінети в правому крилі">Dvě ordinace v pravém křídle</h3><small data-lang-cs="Po rekonstrukci, zkolaudované" data-lang-en="Refurbished and approved for use" data-lang-de="Saniert und abgenommen" data-lang-ru="После ремонта, приняты в эксплуатацию" data-lang-ua="Після ремонту, прийняті в експлуатацію">Po rekonstrukci, zkolaudované</small></span><span class="rent-more" data-lang-cs="Rozbalit" data-lang-en="Show more" data-lang-de="Mehr zeigen" data-lang-ru="Подробнее" data-lang-ua="Детальніше">Rozbalit</span></summary>
+<div><p data-lang-cs="Pokud celé křídlo nepotřebujete, pronajmeme i jednotlivé ordinace. Jsou po rekonstrukci, zkolaudované a čekají na lékaře. Zázemí i čekárnu v tom případě řešíme podle toho, co vaše praxe potřebuje." data-lang-en="If you do not need the whole wing, we also let the consulting rooms one by one. They are refurbished, approved for use and waiting for a doctor. Facilities and the waiting room are then arranged to suit your practice." data-lang-de="Wenn Sie den ganzen Flügel nicht brauchen, vermieten wir auch einzelne Sprechzimmer. Sie sind saniert, abgenommen und warten auf einen Arzt. Nebenräume und Wartebereich richten wir dann nach dem Bedarf Ihrer Praxis ein." data-lang-ru="Если целое крыло не нужно, сдаём и отдельные кабинеты. Они после ремонта, приняты в эксплуатацию и ждут врачей. Подсобные помещения и приёмную в этом случае подбираем под то, что нужно вашей практике." data-lang-ua="Якщо ціле крило не потрібне, здаємо й окремі кабінети. Вони після ремонту, прийняті в експлуатацію і чекають на лікарів. Підсобні приміщення та приймальню в такому разі добираємо під потреби вашої практики.">Pokud celé křídlo nepotřebujete, pronajmeme i jednotlivé ordinace. Jsou po rekonstrukci, zkolaudované a čekají na lékaře. Zázemí i čekárnu v tom případě řešíme podle toho, co vaše praxe potřebuje.</p></div>
+</details>
+</div>
+</div>
+</section>
+<section class="section" style="background:#FFFFFF;">
+<div class="container">
+<div class="section-head reveal">
+<span class="eyebrow" data-lang-cs="Odbornosti" data-lang-en="Specialities" data-lang-de="Fachrichtungen" data-lang-ru="Специальности" data-lang-ua="Спеціальності">Odbornosti</span>
+<div aria-hidden="true" class="ornament"><i></i></div>
+<h2 data-lang-cs="Pro koho se prostory &lt;em&gt;hodí&lt;/em&gt;" data-lang-en="Who the premises &lt;em&gt;suit&lt;/em&gt;" data-lang-de="Für wen die Räume &lt;em&gt;passen&lt;/em&gt;" data-lang-ru="Кому &lt;em&gt;подойдут&lt;/em&gt; помещения" data-lang-ua="Кому &lt;em&gt;підійдуть&lt;/em&gt; приміщення">Pro koho se prostory <em>hodí</em></h2>
+</div>
+<p class="need-note reveal" data-lang-cs="Rádi uvidíme lékaře těchto odborností — a stejně rádi uvítáme i obory, které tu zatím nejsou. Pacienti polikliniky jsou tu každý den, takže nová ambulance nezačíná od nuly." data-lang-en="We would be glad to see doctors in these fields — and just as glad to welcome specialities that are not here yet. The clinic's patients come every day, so a new practice does not start from zero." data-lang-de="Über Ärztinnen und Ärzte dieser Fachrichtungen freuen wir uns — und ebenso über Fächer, die es hier noch nicht gibt. Die Patienten der Poliklinik kommen täglich, eine neue Praxis startet also nicht bei null." data-lang-ru="Будем рады врачам этих специальностей — и так же рады направлениям, которых здесь пока нет. Пациенты поликлиники приходят каждый день, так что новая амбулатория начинает не с нуля." data-lang-ua="Будемо раді лікарям цих спеціальностей — і так само раді напрямам, яких тут поки немає. Пацієнти поліклініки приходять щодня, тож нова амбулаторія починає не з нуля.">Rádi uvidíme lékaře těchto odborností — a stejně rádi uvítáme i obory, které tu zatím nejsou. Pacienti polikliniky jsou tu každý den, takže nová ambulance nezačíná od nuly.</p>
+<div class="spec-tags reveal">
+<span data-lang-cs="Pediatrie" data-lang-en="Paediatrics" data-lang-de="Pädiatrie" data-lang-ru="Педиатрия" data-lang-ua="Педіатрія">Pediatrie</span>
+<span data-lang-cs="Urologie" data-lang-en="Urology" data-lang-de="Urologie" data-lang-ru="Урология" data-lang-ua="Урологія">Urologie</span>
+<span data-lang-cs="Endokrinologie" data-lang-en="Endocrinology" data-lang-de="Endokrinologie" data-lang-ru="Эндокринология" data-lang-ua="Ендокринологія">Endokrinologie</span>
+<span data-lang-cs="Diabetologie" data-lang-en="Diabetology" data-lang-de="Diabetologie" data-lang-ru="Диабетология" data-lang-ua="Діабетологія">Diabetologie</span>
+<span data-lang-cs="Interna" data-lang-en="Internal medicine" data-lang-de="Innere Medizin" data-lang-ru="Терапия" data-lang-ua="Терапія">Interna</span>
+<span data-lang-cs="Kardiologie" data-lang-en="Cardiology" data-lang-de="Kardiologie" data-lang-ru="Кардиология" data-lang-ua="Кардіологія">Kardiologie</span>
+<span data-lang-cs="Chirurgie" data-lang-en="Surgery" data-lang-de="Chirurgie" data-lang-ru="Хирургия" data-lang-ua="Хірургія">Chirurgie</span>
+<span data-lang-cs="Stomatologie" data-lang-en="Dentistry" data-lang-de="Zahnmedizin" data-lang-ru="Стоматология" data-lang-ua="Стоматологія">Stomatologie</span>
+<span data-lang-cs="A další obory" data-lang-en="And other fields" data-lang-de="Und weitere Fächer" data-lang-ru="И другие направления" data-lang-ua="Та інші напрями">A další obory</span>
+</div>
+</div>
+</section>
+<section class="section" style="background:linear-gradient(180deg,#EAF3FB 0%,#E0ECF7 100%);">
+<div class="container">
+<div class="section-head reveal">
+<span class="eyebrow" data-lang-cs="Kontakt" data-lang-en="Contact" data-lang-de="Kontakt" data-lang-ru="Контакт" data-lang-ua="Контакт">Kontakt</span>
+<div aria-hidden="true" class="ornament"><i></i></div>
+<h2 data-lang-cs="Domluvme &lt;em&gt;prohlídku&lt;/em&gt;" data-lang-en="Let's arrange &lt;em&gt;a viewing&lt;/em&gt;" data-lang-de="Vereinbaren wir &lt;em&gt;eine Besichtigung&lt;/em&gt;" data-lang-ru="Договоримся &lt;em&gt;об осмотре&lt;/em&gt;" data-lang-ua="Домовимося &lt;em&gt;про огляд&lt;/em&gt;">Domluvme <em>prohlídku</em></h2>
+</div>
+<p class="need-note reveal" data-lang-cs="Prostory rádi ukážeme osobně. Fotografie jednotlivých místností sem brzy doplníme." data-lang-en="We will gladly show you around in person. Photographs of the individual rooms will be added here soon." data-lang-de="Wir zeigen Ihnen die Räume gern persönlich. Fotos der einzelnen Räume folgen hier in Kürze." data-lang-ru="С удовольствием покажем помещения лично. Фотографии отдельных комнат скоро здесь появятся." data-lang-ua="Із задоволенням покажемо приміщення особисто. Фотографії окремих кімнат невдовзі тут з'являться.">Prostory rádi ukážeme osobně. Fotografie jednotlivých místností sem brzy doplníme.</p>
+<div class="rent-contact reveal">
+<a class="btn btn-primary" href="tel:+420776540503"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.68 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.32 1.85.55 2.81.68A2 2 0 0 1 22 16.92Z"></path></svg><span>Evžen Zorič · +420 776 540 503</span></a>
+<a class="btn btn-outline" href="mailto:yauhen.zorych@zoryx.app"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m2 7 10 6 10-6"></path></svg><span>yauhen.zorych@zoryx.app</span></a>
+</div>
+</div>
+</section>
+<section class="section" style="background:linear-gradient(180deg,#FFFFFF 0%,#EAF3FB 100%);">
+<div class="container">
+<div class="section-head reveal">
+<span class="eyebrow" data-lang-cs="Časté dotazy" data-lang-en="Frequent questions" data-lang-de="Häufige Fragen" data-lang-ru="Частые вопросы" data-lang-ua="Часті запитання">Časté dotazy</span>
+<div aria-hidden="true" class="ornament"><i></i></div>
+<h2 data-lang-cs="Na co se &lt;em&gt;ptáte&lt;/em&gt;" data-lang-en="What people &lt;em&gt;ask&lt;/em&gt;" data-lang-de="Was Sie &lt;em&gt;fragen&lt;/em&gt;" data-lang-ru="О чём &lt;em&gt;спрашивают&lt;/em&gt;" data-lang-ua="Про що &lt;em&gt;запитують&lt;/em&gt;">Na co se <em>ptáte</em></h2>
+</div>
+<div class="faq reveal">
+<details class="faq-item"><summary data-lang-cs="Jaká je výměra prostor?" data-lang-en="How big are the premises?" data-lang-de="Wie groß sind die Räume?" data-lang-ru="Какая площадь помещений?" data-lang-ua="Яка площа приміщень?">Jaká je výměra prostor?</summary><p data-lang-cs="Celé křídlo má 127 m², z toho zhruba 40 m² zabírá čekárna s recepcí. Zbytek tvoří dvě ordinace, denní místnost s kuchyňkou, kartotéka, administrativní místnost, dvě WC a úklidová místnost." data-lang-en="The whole wing is 127 m², of which roughly 40 m² is the waiting room with reception. The rest is two consulting rooms, a staff room with a kitchenette, a records room, an administrative room, two toilets and a cleaning room." data-lang-de="Der ganze Flügel hat 127 m², davon rund 40 m² Wartezimmer mit Empfang. Dazu kommen zwei Sprechzimmer, ein Aufenthaltsraum mit Küchenzeile, ein Karteiraum, ein Verwaltungsraum, zwei WC und ein Putzraum." data-lang-ru="Целое крыло — 127 м², из них около 40 м² занимает приёмная с ресепшн. Остальное: два кабинета, комната отдыха с кухней, картотека, административное помещение, два санузла и подсобка." data-lang-ua="Ціле крило — 127 м², з них близько 40 м² займає приймальня з ресепшн. Решта: два кабінети, кімната відпочинку з кухнею, картотека, адміністративне приміщення, два санвузли та підсобка.">Celé křídlo má 127 m², z toho zhruba 40 m² zabírá čekárna s recepcí. Zbytek tvoří dvě ordinace, denní místnost s kuchyňkou, kartotéka, administrativní místnost, dvě WC a úklidová místnost.</p></details>
+<details class="faq-item"><summary data-lang-cs="Je možné pronajmout jen jednu ordinaci?" data-lang-en="Can I rent just one consulting room?" data-lang-de="Kann ich nur ein Sprechzimmer mieten?" data-lang-ru="Можно арендовать только один кабинет?" data-lang-ua="Чи можна орендувати лише один кабінет?">Je možné pronajmout jen jednu ordinaci?</summary><p data-lang-cs="Ano. V pravém křídle jsou dvě ordinace po rekonstrukci, které pronajmeme i jednotlivě. Samostatně je k dispozici také stomatologická ordinace s vlastní čekárnou." data-lang-en="Yes. The right wing has two refurbished consulting rooms that we let individually. A dental surgery with its own waiting room is available separately as well." data-lang-de="Ja. Im rechten Flügel gibt es zwei sanierte Sprechzimmer, die wir auch einzeln vermieten. Separat steht zudem eine Zahnarztpraxis mit eigenem Wartezimmer zur Verfügung." data-lang-ru="Да. В правом крыле два кабинета после ремонта, их сдаём и по отдельности. Отдельно доступен и стоматологический кабинет со своей приёмной." data-lang-ua="Так. У правому крилі два кабінети після ремонту, здаємо їх і окремо. Окремо доступний і стоматологічний кабінет із власною приймальнею.">Ano. V pravém křídle jsou dvě ordinace po rekonstrukci, které pronajmeme i jednotlivě. Samostatně je k dispozici také stomatologická ordinace s vlastní čekárnou.</p></details>
+<details class="faq-item"><summary data-lang-cs="Má křídlo samostatný vstup?" data-lang-en="Does the wing have its own entrance?" data-lang-de="Hat der Flügel einen eigenen Eingang?" data-lang-ru="У крыла есть отдельный вход?" data-lang-ua="Чи має крило окремий вхід?">Má křídlo samostatný vstup?</summary><p data-lang-cs="Ano, vlastní vchod přímo z ulice. Zároveň je křídlo přístupné z hlavního vchodu polikliniky, takže si můžete vybrat, kudy budou pacienti chodit." data-lang-en="Yes, its own door straight from the street. The wing is also reachable from the clinic's main entrance, so you can choose which way patients come in." data-lang-de="Ja, einen eigenen Zugang direkt von der Straße. Zusätzlich ist der Flügel über den Haupteingang erreichbar — Sie entscheiden, wo die Patienten hereinkommen." data-lang-ru="Да, свой вход прямо с улицы. При этом крыло доступно и через главный вход поликлиники, так что вы выбираете, как будут заходить пациенты." data-lang-ua="Так, власний вхід прямо з вулиці. При цьому крило доступне й через головний вхід поліклініки, тож ви обираєте, як заходитимуть пацієнти.">Ano, vlastní vchod přímo z ulice. Zároveň je křídlo přístupné z hlavního vchodu polikliniky, takže si můžete vybrat, kudy budou pacienti chodit.</p></details>
+<details class="faq-item"><summary data-lang-cs="Pro jaké obory se prostory hodí?" data-lang-en="Which specialities do the premises suit?" data-lang-de="Für welche Fachrichtungen eignen sich die Räume?" data-lang-ru="Для каких специальностей подойдут помещения?" data-lang-ua="Для яких спеціальностей підійдуть приміщення?">Pro jaké obory se prostory hodí?</summary><p data-lang-cs="Hledáme pediatrii, urologii, endokrinologii, diabetologii, internu, kardiologii a chirurgii — ale rádi se domluvíme i s dalšími obory. Prostory jsou zkolaudované jako zdravotnické." data-lang-en="We are looking for paediatrics, urology, endocrinology, diabetology, internal medicine, cardiology and surgery — but we are happy to talk to other fields too. The premises are approved for medical use." data-lang-de="Gesucht sind Pädiatrie, Urologie, Endokrinologie, Diabetologie, Innere Medizin, Kardiologie und Chirurgie — wir sprechen aber gern auch mit anderen Fächern. Die Räume sind für medizinische Nutzung abgenommen." data-lang-ru="Ищем педиатрию, урологию, эндокринологию, диабетологию, терапию, кардиологию и хирургию — но рады поговорить и с другими направлениями. Помещения приняты в эксплуатацию как медицинские." data-lang-ua="Шукаємо педіатрію, урологію, ендокринологію, діабетологію, терапію, кардіологію та хірургію — але раді поговорити й з іншими напрямами. Приміщення прийняті в експлуатацію як медичні.">Hledáme pediatrii, urologii, endokrinologii, diabetologii, internu, kardiologii a chirurgii — ale rádi se domluvíme i s dalšími obory. Prostory jsou zkolaudované jako zdravotnické.</p></details>
+<details class="faq-item"><summary data-lang-cs="Je u polikliniky parkování?" data-lang-en="Is there parking at the clinic?" data-lang-de="Gibt es Parkplätze an der Poliklinik?" data-lang-ru="Есть ли парковка у поликлиники?" data-lang-ua="Чи є паркування біля поліклініки?">Je u polikliniky parkování?</summary><p data-lang-cs="Ano, parkuje se přímo v areálu polikliniky — pacienti i personál, bez hledání místa v okolních ulicích." data-lang-en="Yes, parking is right on the clinic grounds — for patients and staff, with no hunting for a space in the surrounding streets." data-lang-de="Ja, geparkt wird direkt auf dem Gelände der Poliklinik — für Patienten und Personal, ohne Platzsuche in den umliegenden Straßen." data-lang-ru="Да, парковка прямо на территории поликлиники — для пациентов и персонала, без поиска места на соседних улицах." data-lang-ua="Так, паркування прямо на території поліклініки — для пацієнтів і персоналу, без пошуку місця на сусідніх вулицях.">Ano, parkuje se přímo v areálu polikliniky — pacienti i personál, bez hledání místa v okolních ulicích.</p></details>
+<details class="faq-item"><summary data-lang-cs="Jak si prostory prohlédnout?" data-lang-en="How can I view the premises?" data-lang-de="Wie kann ich die Räume besichtigen?" data-lang-ru="Как посмотреть помещения?" data-lang-ua="Як оглянути приміщення?">Jak si prostory prohlédnout?</summary><p data-lang-cs="Zavolejte provoznímu řediteli Evženu Zoričovi na +420 776 540 503 nebo napište na yauhen.zorych@zoryx.app a domluvíme si prohlídku. Fotografie jednotlivých místností sem brzy doplníme." data-lang-en="Call the operations director Evžen Zorič on +420 776 540 503 or write to yauhen.zorych@zoryx.app and we will arrange a viewing. Photographs of the individual rooms will be added here soon." data-lang-de="Rufen Sie den Betriebsleiter Evžen Zorič unter +420 776 540 503 an oder schreiben Sie an yauhen.zorych@zoryx.app — wir vereinbaren eine Besichtigung. Fotos der einzelnen Räume folgen hier in Kürze." data-lang-ru="Позвоните исполнительному директору Евжену Зоричу на +420 776 540 503 или напишите на yauhen.zorych@zoryx.app — договоримся об осмотре. Фотографии отдельных помещений скоро здесь появятся." data-lang-ua="Зателефонуйте виконавчому директору Євжену Зорічу на +420 776 540 503 або напишіть на yauhen.zorych@zoryx.app — домовимося про огляд. Фотографії окремих приміщень невдовзі тут з'являться.">Zavolejte provoznímu řediteli Evženu Zoričovi na +420 776 540 503 nebo napište na yauhen.zorych@zoryx.app a domluvíme si prohlídku. Fotografie jednotlivých místností sem brzy doplníme.</p></details>
+</div>
+</div>
+</section>
+
+</div>
