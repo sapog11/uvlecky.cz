@@ -20,8 +20,11 @@ concurrency:
 jobs:
   nasadit:
     runs-on: ubuntu-latest
-    # Podminka visi az na kroku s nasazenim, ne na cele uloze: beh, ve kterem
-    # se nespustila ani jedna uloha, povazuje GitHub za spadly a posila e-mail.
+    # V podmince `if` neni kontext `secrets` k dispozici — ani u ulohy, ani
+    # u kroku; GitHub takovy soubor odmitne a beh spadne. Klic se proto
+    # nejdriv prepise do promenne prostredi a teprve ta se testuje.
+    env:
+      KLIC: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_UVLECKY_F9D20 }}
     steps:
       - uses: actions/checkout@v4
 
@@ -36,7 +39,7 @@ jobs:
         run: python build-langs.py
 
       - name: Nasadit
-        if: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_UVLECKY_F9D20 != '' }}
+        if: ${{ env.KLIC != '' }}
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
@@ -45,7 +48,7 @@ jobs:
           channelId: live
 
       - name: Chybi klic — nasazeni preskoceno
-        if: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_UVLECKY_F9D20 == '' }}
+        if: ${{ env.KLIC == '' }}
         run: |
           echo "::notice::Web se sestavil, ale nenasadil: v repozitari zatim neni"\
                "tajemstvi FIREBASE_SERVICE_ACCOUNT_UVLECKY_F9D20."\
