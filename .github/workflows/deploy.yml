@@ -20,9 +20,8 @@ concurrency:
 jobs:
   nasadit:
     runs-on: ubuntu-latest
-    # Dokud tajemstvi s klicem neexistuje, uloha se preskoci misto toho, aby
-    # po kazdem pushi prisel e-mail o spadlem sestaveni.
-    if: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_UVLECKY_F9D20 != '' }}
+    # Podminka visi az na kroku s nasazenim, ne na cele uloze: beh, ve kterem
+    # se nespustila ani jedna uloha, povazuje GitHub za spadly a posila e-mail.
     steps:
       - uses: actions/checkout@v4
 
@@ -37,9 +36,17 @@ jobs:
         run: python build-langs.py
 
       - name: Nasadit
+        if: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_UVLECKY_F9D20 != '' }}
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_UVLECKY_F9D20 }}
           projectId: uvlecky-f9d20
           channelId: live
+
+      - name: Chybi klic — nasazeni preskoceno
+        if: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_UVLECKY_F9D20 == '' }}
+        run: |
+          echo "::notice::Web se sestavil, ale nenasadil: v repozitari zatim neni"\
+               "tajemstvi FIREBASE_SERVICE_ACCOUNT_UVLECKY_F9D20."\
+               "Zaklada ho prikaz 'firebase init hosting:github'."
